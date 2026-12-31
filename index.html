@@ -28,12 +28,22 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-actio
   box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 28px rgba(0,10,20,.28);text-shadow:0 1px 5px rgba(0,10,20,.5)}
 button{font:inherit;color:inherit}
 #hud{position:fixed;inset:0;z-index:5;pointer-events:none}
-#vit{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:max(12px,env(safe-area-inset-left,0px));border-radius:16px;padding:9px 12px;display:grid;gap:6px;width:min(190px,42vw)}
-.bar{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:8px;font:600 10px/1 var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
-.bar i{display:block;height:6px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden}
+#bodyM{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:max(12px,env(safe-area-inset-left,0px));width:80px;box-sizing:border-box;padding:8px 6px 7px;border-radius:16px;display:grid;justify-items:center;gap:3px;background:rgba(14,26,30,.5);border:1px solid rgba(127,240,214,.22);box-shadow:0 4px 18px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#d8fff0;text-shadow:0 1px 2px rgba(0,0,0,.8)}
+#bodyM svg{width:58px;height:112px;overflow:visible}#bodyM .p{fill:#45f0a0;fill-opacity:.88;stroke:rgba(0,0,0,.65);stroke-width:1;transition:fill .35s}#bodyM .p.fl{animation:bmf .55s steps(1) 1}@keyframes bmf{0%{fill:#fff}20%{fill:#ff3b30}40%{fill:#fff}60%{fill:#ff3b30}}
+#bodyM.hit{animation:bmh .3s ease-out}@keyframes bmh{0%{border-color:rgba(255,70,50,.95);box-shadow:0 0 16px rgba(255,60,40,.7)}}
+#bodyHp{font:800 12px var(--ui);font-variant-numeric:tabular-nums;letter-spacing:.02em}#bodySt{font:700 8.5px/1.25 var(--ui);letter-spacing:.06em;text-transform:uppercase;text-align:center;color:#ffb46a}#bodySt:empty{display:none}
+#vit{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(max(12px,env(safe-area-inset-left,0px)) + 90px);border-radius:20px;padding:10px 14px;display:grid;gap:8px;width:212px;box-sizing:border-box}
+#hearts{display:flex;gap:3px}.ht{position:relative;width:19px;height:17px}.ht svg{position:absolute;left:0;top:0;width:19px;height:17px}.ht .fill{position:absolute;inset:0 auto 0 0;overflow:hidden;transition:width .3s}
+.bar{display:grid;grid-template-columns:44px 1fr 26px;align-items:center;gap:8px;font:500 12px/1 var(--ui);color:var(--ink2)}
+.bar i{display:block;height:6px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden}
 .bar i b{display:block;height:100%;width:100%;border-radius:4px;transition:width .3s}
-#chip{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);border-radius:16px;padding:6px 14px;font:600 12px/1.1 var(--ui);letter-spacing:.06em;white-space:pre;text-align:center;line-height:1.4;font-variant-numeric:tabular-nums}
-#obj{position:absolute;top:calc(env(safe-area-inset-top,0px) + 60px);right:max(12px,env(safe-area-inset-right,0px));border-radius:16px;padding:9px 12px;max-width:min(250px,44vw);font:500 12px/1.35 var(--ui)}
+.bar u{text-decoration:none;font-weight:600;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}.bar u.low{color:#ff8a70}
+#nav{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:max(12px,env(safe-area-inset-right,0px));border-radius:22px;padding:9px 14px 9px 10px;display:flex;align-items:center;gap:10px;pointer-events:auto;cursor:pointer;text-align:left}
+.dial{flex:none;width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.35);position:relative;background:rgba(255,255,255,.06)}#nN{position:absolute;inset:0;font:600 9px var(--ui);text-align:center}#nN i{display:block;font-style:normal;padding-top:2px}
+#needle{position:absolute;inset:0}#needle::before{content:"";position:absolute;left:50%;top:9px;margin-left:-6px;border:6px solid transparent;border-bottom:18px solid #ff6a5a;border-top:0;filter:drop-shadow(0 1px 3px rgba(4,20,30,.5))}#needle::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--ink)}
+.navtxt{display:grid;gap:2px;min-width:112px}.navtxt b{font:500 19px/1.1 var(--disp);font-variant-numeric:tabular-nums}.navtxt span{font:600 11px/1.2 var(--ui);color:#ffd27a;white-space:nowrap}.navtxt small{font:500 11px/1.2 var(--ui);color:var(--ink2);font-variant-numeric:tabular-nums}
+#mini{position:absolute;top:calc(env(safe-area-inset-top,0px) + 142px);right:max(12px,env(safe-area-inset-right,0px));width:118px;height:118px;border-radius:50%;pointer-events:auto;cursor:pointer;box-shadow:0 6px 22px rgba(0,10,20,.35)}
+#obj{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);border-radius:16px;padding:9px 12px;box-sizing:border-box;width:max-content;max-width:min(300px,calc(100vw - 570px));font:500 12px/1.35 var(--ui)}
 #obj h3{margin:0 0 3px;font:600 10px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--sand)}
 #obj p{margin:0;text-wrap:pretty}
 #xh{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px}
@@ -57,7 +67,7 @@ button{font:inherit;color:inherit}
 #fade{position:fixed;inset:0;z-index:20;background:#000;opacity:0;pointer-events:none;transition:opacity 1.2s}
 #fade.on{opacity:1}
 /* touch controls */
-.topbtns{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:max(12px,env(safe-area-inset-right,0px));display:flex;gap:8px}.topbtns button{pointer-events:auto;position:relative;height:38px;min-width:43px}
+.topbtns{position:absolute;top:calc(env(safe-area-inset-top,0px) + 94px);right:max(12px,env(safe-area-inset-right,0px));display:flex;gap:8px}.topbtns button{pointer-events:auto;position:relative;height:38px;min-width:43px}
 /* touch controls: Lower Delta's own set. Teal glass hexagons with icons, a joystick whose resting place is always marked, a View switch on the left,
    and every one of them can be moved, resized and faded in Pause > Customize HUD (10b_controls.js places them). */
 #stick{position:fixed;width:116px;height:116px;margin:-58px 0 0 -58px;border-radius:50%;z-index:6;pointer-events:none;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08)}
@@ -79,7 +89,9 @@ body.touch.inplay #stickGhost.idle{display:block}
 body.touch.inplay .pad.hexr{display:flex}body.touch.inplay #act:not([hidden]){display:block;height:40px;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:none;letter-spacing:0;font:600 13px/40px var(--ui)}
 #pov{position:fixed;z-index:6;height:40px;min-width:84px;display:none}body.inplay #pov{display:block}
 #hot button span{white-space:nowrap}
-@media (max-width:600px){.topbtns{gap:4px}.topbtns .hexl{padding:0 15px}#vit{width:36vw}#chip{left:auto;right:12px;transform:none;top:calc(env(safe-area-inset-top,0px) + 54px);font-size:10px;letter-spacing:0;padding:5px 10px}#obj{top:calc(env(safe-area-inset-top,0px) + 100px);max-width:48vw}}
+@media (max-width:900px) and (min-height:501px){#obj{left:calc(max(12px,env(safe-area-inset-left,0px)) + 100px);top:calc(env(safe-area-inset-top,0px) + 132px);transform:none;max-width:212px}}
+@media (max-width:600px) and (min-height:501px){#nav{right:auto;left:12px}.topbtns{top:calc(env(safe-area-inset-top,0px) + 10px);flex-direction:column;align-items:flex-end;gap:6px}#mini{top:calc(env(safe-area-inset-top,0px) + 150px);width:92px;height:92px}#bodyM{top:calc(env(safe-area-inset-top,0px) + 94px);width:66px}#bodyM svg{width:46px;height:90px}#vit{top:calc(env(safe-area-inset-top,0px) + 94px);left:86px;width:182px;padding:9px 11px}#obj{left:112px;top:calc(env(safe-area-inset-top,0px) + 212px);max-width:min(158px,calc(100vw - 228px))}}
+@media (max-height:500px){#bodyM{width:62px;padding:6px 5px}#bodyM svg{width:38px;height:74px}#vit{left:calc(max(12px,env(safe-area-inset-left,0px)) + 70px);width:178px;padding:8px 11px;gap:6px}.bar{grid-template-columns:42px 1fr 24px;gap:6px;font-size:11px}#obj{max-width:min(260px,calc(100vw - 510px))}.topbtns{top:calc(env(safe-area-inset-top,0px) + 86px)}#mini{top:calc(env(safe-area-inset-top,0px) + 130px);width:84px;height:84px}}
 /* the layout editor */
 body.hudedit #act{height:40px;min-width:84px}
 body.hudedit .hudc{display:flex!important;visibility:visible!important;align-items:center;justify-content:center;pointer-events:auto!important;cursor:grab;touch-action:none}
@@ -135,7 +147,9 @@ body.touch #hot{bottom:calc(env(safe-area-inset-bottom,0px) + 8px);gap:6px}body.
 .inv div b{display:block;font:600 17px/1.1 var(--ui);color:var(--ink);font-variant-numeric:tabular-nums}
 .rec{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;border-radius:12px;background:rgba(255,255,255,.06);padding:9px 12px}
 .rec b{font:600 14px/1.2 var(--ui)}.rec span{grid-column:1;font:400 12px/1.3 var(--ui);color:var(--ink2)}.rec button{grid-row:1/3;grid-column:2;min-height:38px;padding:6px 14px}
-#mapc{width:auto;max-width:100%;max-height:calc(100vh - 190px);min-height:160px;aspect-ratio:1;margin:0 auto;border-radius:14px;display:block;background:#0b3a52}
+#mapc{width:100%;height:calc(100vh - 236px);height:calc(100dvh - 236px);min-height:170px;border-radius:14px;display:block;background:#0b3a52;touch-action:none;cursor:grab}.panel.mapp{width:min(1000px,100%)}.mapw{position:relative}
+.mapctl{position:absolute;right:10px;top:10px;display:grid;gap:6px}.mapctl button{width:44px;height:44px;border-radius:12px;border:1px solid rgba(127,240,214,.5);background:rgba(15,44,48,.78);color:#eafff8;font:600 18px/1 var(--ui);cursor:pointer}.mapctl button:nth-child(n+3){font-size:12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font:500 12px/1.2 var(--ui);color:var(--ink2)}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
 #load{position:fixed;inset:0;z-index:35;display:grid;place-items:center;align-content:center;gap:16px;background:radial-gradient(120% 90% at 50% 40%,#0c3246,#03101a 70%);text-align:center;padding:24px}
 #load h1{margin:0;font:300 clamp(30px,9vw,64px)/1 var(--disp);letter-spacing:.24em;padding-left:.24em;text-transform:uppercase}
 #load p{margin:0;font:500 12px/1.3 var(--ui);letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}
@@ -173,13 +187,14 @@ body.touch #hot{bottom:calc(env(safe-area-inset-bottom,0px) + 8px);gap:6px}body.
 <canvas id="c"></canvas>
 <div id="hud" hidden>
   <div id="under"></div><div id="dmg"></div>
-  <div id="vit" class="glass">
-    <div class="bar">Health<i><b id="vHp" style="background:var(--hp)"></b></i></div>
-    <div class="bar">Food<i><b id="vFood" style="background:var(--food)"></b></i></div>
-    <div class="bar">Water<i><b id="vWater" style="background:var(--water)"></b></i></div>
-    <div class="bar">Energy<i><b id="vStam" style="background:var(--stam)"></b></i></div>
+  <div id="bodyM" role="img" aria-label="Health"><svg viewBox="0 0 64 126" aria-hidden="true"></svg><div id="bodyHp">HP 100</div><div id="bodySt"></div></div>
+  <div id="vit" class="glass"><div id="hearts" aria-label="Health"></div>
+    <div class="bar">Food<i><b id="vFood" style="background:var(--food)"></b></i><u id="nFood">100</u></div>
+    <div class="bar">Water<i><b id="vWater" style="background:var(--water)"></b></i><u id="nWater">100</u></div>
+    <div class="bar">Energy<i><b id="vStam" style="background:var(--stam)"></b></i><u id="nStam">100</u></div>
   </div>
-  <div id="chip" class="glass">Day 1 · 07:00 · N</div>
+  <button id="nav" class="glass" type="button" aria-label="Where the needle points. Tap for the next place"><span class="dial"><span id="nN"><i>N</i></span><span id="needle"></span></span><span class="navtxt"><b id="navD">0 m</b><span id="navT">To the sea plane</span><small id="navC">Day 1</small></span></button>
+  <canvas id="mini" aria-label="Mini map, tap for the big map"></canvas>
   <div id="obj" class="glass"><h3>Goal</h3><p id="objT"></p></div>
   <div id="xh"><svg viewBox="0 0 26 26"><circle id="xhRing" cx="13" cy="13" r="11" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="69.1" stroke-dashoffset="69.1" stroke-linecap="round"/></svg></div>
   <div id="prompt" class="glass" hidden></div>
@@ -2563,7 +2578,7 @@ function collide(x,z,r,full){let ox=x,oz=z;
   {/* city buildings: slide along the wall */const L=cityBoxes(ox,oz);if(L)for(const b of L){if(INT.on&&b===INT.b||P.y>=b.top-.4||P.y<b.y0-2.2)continue;const dl=ox-(b.x0-r),dr=b.x1+r-ox,df=oz-(b.z0-r),db=b.z1+r-oz;if(dl<=0||dr<=0||df<=0||db<=0)continue;const m=Math.min(dl,dr,df,db);if(m===dl)ox=b.x0-r;else if(m===dr)ox=b.x1+r;else if(m===df)oz=b.z0-r;else oz=b.z1+r}}
   if(!PLANE.on){const ca=Math.cos(PLANE.yaw),sa=Math.sin(PLANE.yaw);for(const off of[-1.45,1.45]){const cx=PLANE.x+ca*off,cz=PLANE.z-sa*off,dx=ox-cx,dz=oz-cz,t=clamp(dx*sa+dz*ca,-3.3,4.2),qx=cx+sa*t,qz=cz+ca*t,ex=ox-qx,ez=oz-qz,d=Math.hypot(ex,ez),rr=r+.42;if(d<rr&&d>1e-4){ox=qx+ex/d*rr;oz=qz+ez/d*rr}}}
   return[ox,oz]}
-function hurtPlayer(d,why){if(P.dead||G.state!=='play')return;P.hp-=d;P.hurt=1;G.shake=Math.max(G.shake,.25);try{sfx.hurt()}catch(e){}if(P.hp<=0){P.hp=0;P.dead=.01;P.why=why||'You collapsed';if(PLANE.on)planeReset()}}
+function hurtPlayer(d,why){if(P.dead||G.state!=='play')return;P.hp-=d;P.hurt=1;bodyWound(d,why);G.shake=Math.max(G.shake,.25);try{sfx.hurt()}catch(e){}if(P.hp<=0){P.hp=0;P.dead=.01;P.why=why||'You collapsed';if(PLANE.on)planeReset()}}
 /* ---------------- player ---------------- */
 /* while the bow is drawn, the view slows a little as it crosses an animal, so a thumb can settle on the target */
 function aimFriction(){if(!OPT.aa||P.draw<=0||P.tool!==0)return 1;const f=aimDir();for(const a of AN){if(a.dead)continue;const S=SPEC[a.type],dx=a.x-CAM.x,dy=a.y+S.h-CAM.y,dz=a.z-CAM.z,d2=dx*dx+dy*dy+dz*dz;if(d2>70*70||d2<1)continue;const t=dx*f[0]+dy*f[1]+dz*f[2];if(t<0)continue;const off2=d2-t*t,r=S.r*1.9+.25;if(off2<r*r)return .5}return 1}
@@ -2633,7 +2648,7 @@ function needsTick(dt,run){const hard=run?1.6:1;P.food=Math.max(0,P.food-dt*.105
   P.hurt=Math.max(0,P.hurt-dt*1.6)}
 function footPush(x,z,yaw,s){FOOT.copyWithin(4,0,76);FOOT[0]=x;FOOT[1]=z;FOOT[2]=yaw;FOOT[3]=s}
 function ringPush(x,z,s){ripAdd(x,z,.4,s*.45)}
-function respawn(){const b=P.bed||SITES.start;P.x=b.x;P.z=b.z;P.y=groundH(P.x,P.z);P.vx=P.vy=P.vz=0;P.hp=60;P.food=Math.max(P.food,45);P.water=Math.max(P.water,45);P.stam=80;P.dead=0;P.draw=0;P.swing=-1;
+function respawn(){const b=P.bed||SITES.start;P.x=b.x;P.z=b.z;P.y=groundH(P.x,P.z);P.vx=P.vy=P.vz=0;for(const k in BM.bp)BM.bp[k]=1;P.hp=60;P.food=Math.max(P.food,45);P.water=Math.max(P.water,45);P.stam=80;P.dead=0;P.draw=0;P.swing=-1;
   G.tod=(G.tod+7)%24;if(G.tod<7)newDay();INV.raw=0;try{fadeFlash()}catch(e){}say(P.why+'. You come round '+(P.bed?'on your bed':'on the beach')+', hours later.',5200)}
 /* ---------------- bow, axe, eating, building ---------------- */
 const aimDir=()=>{const cp=Math.cos(P.cp);return[Math.sin(P.cy)*cp,Math.sin(P.cp),Math.cos(P.cy)*cp]};
@@ -4486,14 +4501,9 @@ function objective(){if(Q.won)return'You made it off the island. Explore as long
   if(!Q.shelter)return'Fell trees with the axe and raise a hut piece by piece: walls, a doorway, a roof, and a bed to sleep in.';
   if(!Q.flown)return'The sea plane rides at anchor just off the beach. Wade out and take her up: her tanks never run dry.';
   if(!Q.city)return'Across the channel to the north-west lies the mainland and the city of Marisol. Fly there and land on the airfield just south of the city, or on the water off its beach.';
-  return'The world is yours. Build, hunt, call settlers, walk the streets of Marisol, and fly between the islands; the wrecks marked in orange on your map are worth a look. When you want to go home, fly straight out over open ocean.'}
+  return'The world is yours. Build, hunt, call settlers, walk the streets of Marisol, and fly between the islands; the wrecks marked in gold on your map are worth a look. When you want to go home, fly straight out over open ocean.'}
 const ATKL=['Shoot','Chop','Eat','Place','Grab','Dig'];let bbarMade=false;
-function hudUpdate(dt){hudT-=dt;if(hudT>0)return;hudT=.15;$('vHp').style.width=P.hp+'%';$('vFood').style.width=P.food+'%';$('vWater').style.width=P.water+'%';$('vStam').style.width=P.stam+'%';
-  const h=Math.floor(G.tod),m=Math.floor((G.tod-h)*60),yw=((P.cy%TAU)+TAU)%TAU;{const far=(x,z)=>{const dx=x-P.x,dz=z-P.z,d=Math.hypot(dx,dz),b=((Math.atan2(dx,dz)%TAU)+TAU)%TAU;return(d<1000?Math.round(d/10)*10+' m ':(d/1000).toFixed(1)+' km ')+COMPASS[Math.round(b/(TAU/8))%8]};const nav=[];
-    if(!PLANE.on&&Math.hypot(PLANE.x-P.x,PLANE.z-P.z)>40)nav.push('Plane '+far(PLANE.x,PLANE.z));
-    if(!Q.won){let b=null,bd=1e9;SITES.crates.forEach((c,i)=>{if(Q.seen[i])return;const d=Math.hypot(c.x-P.x,c.z-P.z);if(d<bd){bd=d;b=c}});if(b)nav.push('Wreck '+far(b.x,b.z))}
-    if(!Q.city&&Q.flown)nav.push(CITY.name+' '+far(CITY.cx,CITY.cz));
-    $('chip').textContent='Day '+G.day+' · '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+' · '+COMPASS[Math.round(yw/(TAU/8))%8]+(nav.length?'\n'+nav.join(' · '):'')}
+function hudUpdate(dt){hudFrame(dt);hudT-=dt;if(hudT>0)return;hudT=.15;bodyTick();navText();
   $('objT').textContent=objective();$('hArr').textContent=P.arrows;$('h2').lastElementChild.textContent=INV.cooked?'Meat '+INV.cooked:INV.veg?'Food '+INV.veg:INV.coconut?'Coco '+INV.coconut:INV.raw?'Raw '+INV.raw:'Eat';
   for(let i=0;i<6;i++)$('h'+i).classList.toggle('on',P.tool===i);const fl=PLANE.on;
   $('aim').classList.toggle('on',AIM.on);$('xh').classList.toggle('aim',AIM.k>.5);
@@ -4512,10 +4522,10 @@ const panel=$('panel'),overlay=$('overlay');let panelKind=null;
 function openPanel(kind){if(G.state!=='play'&&G.state!=='panel')return;panelKind=kind;G.state='panel';overlay.hidden=false;/* the tap that opened the panel must not also press whatever appears under the finger */panel.style.pointerEvents='none';setTimeout(()=>{panel.style.pointerEvents=''},380);try{document.exitPointerLock()}catch(e){}renderPanel()}
 function closePanel(){if(G.state!=='panel')return;overlay.hidden=true;panelKind=null;G.state='play';last=performance.now()}
 const B=(id,t,cls)=>`<button class="go glass ${cls||''}" id="${id}" type="button">${t}</button>`;
-function renderPanel(){const k=panelKind;
+function renderPanel(){const k=panelKind;panel.classList.toggle('mapp',k==='map');
   if(k==='pause'){panel.innerHTML=`<div class="eyebrow">Paused</div><h1>Azxis</h1>${B('pRes','Back to the island','pri')}<div class="row">${B('pCam','Camera: '+(P.fp?'first person':'third person'))}${B('pWho','Character: '+(OPT.fem?'woman':'man'))}${B('pGfx','Graphics: '+['Fast','Balanced','High'][QUAL])}</div><div class="row">${B('pSnd','Sound: '+(soundOn?'on':'off'))}${B('pMus','Music: '+(musOn?'on':'off'))}</div><div class="row">${B('pShk','Shake and buzz: '+(OPT.shake?'on':'off'))}${B('pLeft','Left-handed: '+(OPT.lefty?'on':'off'))}</div><div class="row">${B('pAA','Aim assist: '+(OPT.aa?'on':'off'))}${touchMode?B('pHud','Customize HUD'):''}</div><div class="row">${B('pPhoto','Photo mode')}${B('pDbg','Settler thoughts: '+(NPC_DEBUG?'on':'off'))}</div>
       ${B('pTk',TK.user?'Thinkable: '+tkEsc(TK.user)+' · Save now':'Log in to Thinkable to save')}${TK.user?B('pOut','Sign out of Thinkable'):''}${B('pOffS','Offline play: save progress file')}${B('pOffL','Load a progress file')}${B('pNew','Start over')}
-      <p>${document.body.classList.contains('touch')?'The controls are the same as Lower Delta. Joystick: move. Swipe anywhere else: look. Tap the view to use what you hold, or hold Shoot to draw the bow and let go to loose. Aim closes the view in for a steady shot; press it again to step back. Hold Run to sprint. Crouch makes you slower but quieter, so animals let you come closer; press it while running to slide. View switches between first and third person. Customize HUD moves, resizes and fades any button. You carry a glider: jump, then press Jump again in the air to open it. Only animals and long falls can hurt you. Build has walls, floors, stairs, upper floors, furniture and more; Move picks up anything loose, or anything you built, and sets it down again. Touch a campfire to cook and to call settlers, who live by the camp you build. In the sea plane, push the stick forward to speed up: she takes off by herself at 100 km/h, then the stick climbs, dives and banks, and Power − slows her down to land on the water.':'Click the view to take the mouse (hold Alt to get the cursor back). The controls are the same as Lower Delta. WASD move · Shift run · Space jump · Ctrl crouch, or slide while running · left mouse shoots, chops or places; hold it to draw the bow · hold the right mouse button to aim, or press C to switch aiming on and off · Q or the wheel changes tool · 1 to 4 pick a tool · R turns a building piece · E use · Y first person · B pack · M map · P pause. You carry a glider: jump, then press Space again in the air to open it. Only animals and long falls can hurt you. Build has walls, floors, stairs, upper floors, furniture and more; Move picks up anything loose, or anything you built, and sets it down again. Touch a campfire to cook and to call settlers, who live by the camp you build. In the sea plane, hold W to speed up: she takes off by herself at 100 km/h, then S climbs, W dives, A and D bank, and Space cuts the power to land on the water.'}</p>`;
+      <p>${document.body.classList.contains('touch')?'The controls are the same as Lower Delta. Joystick: move. Swipe anywhere else: look. Tap the view to use what you hold, or hold Shoot to draw the bow and let go to loose. Aim closes the view in for a steady shot; press it again to step back. Hold Run to sprint. Crouch makes you slower but quieter, so animals let you come closer; press it while running to slide. View switches between first and third person. Customize HUD moves, resizes and fades any button. Tap the round map for the big one, and tap the compass card to point it at the next place. You carry a glider: jump, then press Jump again in the air to open it. Only animals and long falls can hurt you. Build has walls, floors, stairs, upper floors, furniture and more; Move picks up anything loose, or anything you built, and sets it down again. Touch a campfire to cook and to call settlers, who live by the camp you build. In the sea plane, push the stick forward to speed up: she takes off by herself at 100 km/h, then the stick climbs, dives and banks, and Power − slows her down to land on the water.':'Click the view to take the mouse (hold Alt to get the cursor back). The controls are the same as Lower Delta. WASD move · Shift run · Space jump · Ctrl crouch, or slide while running · left mouse shoots, chops or places; hold it to draw the bow · hold the right mouse button to aim, or press C to switch aiming on and off · Q or the wheel changes tool · 1 to 4 pick a tool · R turns a building piece · E use · Y first person · B pack · M map · P pause. You carry a glider: jump, then press Space again in the air to open it. Only animals and long falls can hurt you. Build has walls, floors, stairs, upper floors, furniture and more; Move picks up anything loose, or anything you built, and sets it down again. Touch a campfire to cook and to call settlers, who live by the camp you build. In the sea plane, hold W to speed up: she takes off by herself at 100 km/h, then S climbs, W dives, A and D bank, and Space cuts the power to land on the water.'}</p>`;
     const optSave=()=>{try{localStorage.setItem('az-opt',JSON.stringify(OPT))}catch(e){}document.body.classList.toggle('lefty',!!OPT.lefty)};$('pAA').onclick=()=>{OPT.aa=OPT.aa?0:1;optSave();renderPanel()};if($('pHud'))$('pHud').onclick=()=>hudEdit(true);$('pOffS').onclick=()=>TK.saveFile();$('pOffL').onclick=()=>TK.loadFile();$('pWho').onclick=()=>{OPT.fem=OPT.fem?0:1;optSave();renderPanel()};$('pShk').onclick=()=>{OPT.shake=OPT.shake?0:1;optSave();renderPanel()};$('pLeft').onclick=()=>{OPT.lefty=OPT.lefty?0:1;optSave();hudReset();renderPanel()};$('pPhoto').onclick=()=>{closePanel();document.body.classList.add('photo')};$('pDbg').onclick=()=>{NPC_DEBUG=!NPC_DEBUG;renderPanel()};
     $('pRes').onclick=closePanel;$('pCam').onclick=()=>{fpSet(!P.fp);renderPanel()};$('pGfx').onclick=()=>{setQual(QUAL>=2?1:2);renderPanel()};
     $('pSnd').onclick=()=>{soundOn=!soundOn;try{localStorage.setItem('ci-sound',soundOn?'1':'0')}catch(e){}if(master)master.gain.value=soundOn?.75:0;renderPanel()};$('pMus').onclick=()=>{musOn=!musOn;try{localStorage.setItem('ci-music',musOn?'1':'0')}catch(e){}renderPanel()};
@@ -4543,21 +4553,8 @@ function renderPanel(){const k=panelKind;
       if(r.offline&&!r.reply){d.textContent='The villagers can\'t talk right now.';d.classList.add('act')}else d.textContent=r.reply;log.scrollTop=1e6;busy=false;if($('chatS'))$('chatS').disabled=false;if($('chatNote'))$('chatNote').textContent=r.live?'':r.offline?OFFLINE_CHAT:'Claude could not be reached just now, so '+n.name+' answered with a stock line.'};
     const gr=()=>{const row=$('giveRow');if(!row)return;row.innerHTML=giftList().length?'<span class="gl">Give:</span>'+giftList().map(g=>`<button class="glass" type="button" data-g="${g.k}">${g.l} ×${giftHave(g)}</button>`).join(''):'';row.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{if(busy)return;const g=GIFTS.find(q=>q.k===b.dataset.g);if(!giveTo(n,g))return;gr();send('[gives '+n.name+' '+g.n+']','You give '+n.name+' '+g.n+'.')})};gr();
     if($('chatCtrl'))$('chatCtrl').onclick=()=>{closePanel();takeControl(n)};$('chatS').onclick=()=>send($('chatT').value);$('chatT').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();send($('chatT').value)}};panel.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>send(b.textContent));$('bClose').onclick=closePanel}
-  else if(k==='map'){panel.innerHTML=`<h2>Island</h2><canvas id="mapc" width="512" height="512"></canvas><p>You are the white arrow. The grey block in the north-west is the city of Marisol, with its airfield just south of it. Orange marks are old wrecks; the sea plane is the blue cross. The far islands are a flight away.</p>${B('mPlane','Send the sea plane back to her mooring')}${B('bClose','Close')}`;drawMap($('mapc'));$('mPlane').onclick=()=>{if(PLANE.on){toast('Get out of the plane first.');return}planeReset();closePanel();toast('The sea plane is back at her mooring off the landing beach.',4000)};$('bClose').onclick=closePanel}}
-let MAPBASE=null;
-function drawMap(c){const S=512,g=c.getContext('2d');if(!MAPBASE){MAPBASE=document.createElement('canvas');MAPBASE.width=MAPBASE.height=S;const b=MAPBASE.getContext('2d'),im=b.createImageData(S,S),d=im.data;
-    for(let y=0;y<S;y++)for(let x=0;x<S;x++){const ix=Math.round(x/(S-1)*(BN-1)),iz=Math.round(y/(S-1)*(BN-1)),i=iz*BN+ix,h=HM[i],o=(y*S+x)*4;let r,gg,bl;
-      if(h<0){const k=clamp(-h/14,0,1);r=lerp(120,14,k);gg=lerp(214,72,k);bl=lerp(214,128,k)}else{const veg=BIO[i*4]/255,ash=BIO[i*4+1]/255,sh=clamp(.78+(HM[Math.max(0,i-1)]-HM[Math.min(BN*BN-1,i+1)])*.035+(HM[Math.max(0,i-BN)]-h)*.035,.45,1.25);
-        const st=h>4?clamp((Math.abs(HM[Math.max(0,i-1)]-HM[Math.min(BN*BN-1,i+1)])+Math.abs(HM[Math.max(0,i-BN)]-HM[Math.min(BN*BN-1,i+BN)]))/(2*BS)-1.4,0,1):0,bare=Math.max(ash,st*(1-veg));r=lerp(lerp(232,96,veg),98,bare)*sh;gg=lerp(lerp(214,132,veg),92,bare)*sh;bl=lerp(lerp(170,62,veg),84,bare)*sh;if(BIO[i*4+2]>80){r=255;gg=120;bl=30}if(LKID[i]){r=70;gg=150;bl=178}}
-      d[o]=r;d[o+1]=gg;d[o+2]=bl;d[o+3]=255}b.putImageData(im,0,0);
-    /* rivers on top, wider as they gather water */b.lineCap='round';b.lineJoin='round';b.strokeStyle='rgb(70,150,178)';for(const r of RIV){b.lineWidth=Math.max(1,r.p[(r.n-1)*5+4]*2*S/WS*2.2);b.beginPath();for(let q=0;q<r.n;q++){const x=(r.p[q*5]+HALF)*S/WS,z=(r.p[q*5+1]+HALF)*S/WS;q?b.lineTo(x,z):b.moveTo(x,z)}b.stroke()}}
-  g.drawImage(MAPBASE,0,0);const k=S/WS,X=x=>(x+HALF)*k,Z=z=>(z+HALF)*k;g.lineCap='round';
-  for(const L of[LAVA.old,LAVA.streams])for(const s of L){const hd=L===LAVA.old?s.pts.length-1:lavaHead(s,G.t);g.strokeStyle=L===LAVA.old?'#2a2626':'#ff6a1a';g.lineWidth=Math.max(2,s.w*k*1.4);g.beginPath();for(let i=0;i<=hd;i++){const p=s.pts[i];i?g.lineTo(X(p.x),Z(p.z)):g.moveTo(X(p.x),Z(p.z))}g.stroke()}
-  const mark=(x,z,col,sz)=>{g.fillStyle=col;g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.arc(X(x),Z(z),sz,0,TAU);g.fill();g.stroke()};
-  SITES.crates.forEach((c,i)=>{mark(c.x,c.z,'#ff7a1a',5)});{g.fillStyle='rgba(70,72,80,.9)';g.fillRect(X(CITY.cx-CITY.hw),Z(CITY.cz-CITY.hd),CITY.hw*2*k,CITY.hd*2*k);g.fillRect(X(CITY.run.x-CITY.run.hl),Z(CITY.run.z)-1.5,CITY.run.hl*2*k,3);g.fillStyle='#fff';g.font='600 13px system-ui,sans-serif';g.textAlign='center';g.fillText(CITY.name,X(CITY.cx),Z(CITY.cz-CITY.hd)-6)}for(const b of BUILDS)mark(b.x,b.z,b.type==='fire'?'#ffd23a':'#c9a36a',3.5);
-  {const s=PLANE;g.strokeStyle='#2a6cff';g.lineWidth=3;g.beginPath();g.moveTo(X(s.x)-6,Z(s.z));g.lineTo(X(s.x)+6,Z(s.z));g.moveTo(X(s.x),Z(s.z)-6);g.lineTo(X(s.x),Z(s.z)+6);g.stroke()}
-  g.save();g.translate(X(P.x),Z(P.z));g.rotate(-P.cy);g.fillStyle='#fff';g.strokeStyle='#123';g.lineWidth=1.5;g.beginPath();g.moveTo(0,9);g.lineTo(6,-7);g.lineTo(0,-3);g.lineTo(-6,-7);g.closePath();g.fill();g.stroke();g.restore();
-  g.fillStyle='rgba(255,255,255,.85)';g.font='600 13px system-ui';g.fillText('N',S/2-4,16)}
+  else if(k==='map'){panel.innerHTML=MAPHTML()+`<div class="row">${B('mPlane','Send the sea plane back to her mooring')}${B('bClose','Close')}</div>`;mapOpen();$('mPlane').onclick=()=>{if(PLANE.on){toast('Get out of the plane first.');return}planeReset();closePanel();toast('The sea plane is back at her mooring off the landing beach.',4000)};$('bClose').onclick=closePanel}}
+
 function showEnd(){overlay.hidden=false;panel.innerHTML=`<div class="eyebrow">Day ${G.day}</div><h1>Homeward</h1><p style="text-align:center">The floats break free of the lagoon and the island falls away behind you, its mountain still smoking.</p><div class="inv"><div><b>${G.day}</b>Days survived</div><div><b>${Q.hunted}</b>Animals hunted</div><div><b>${Q.chopped}</b>Trees felled</div><div><b>${BUILDS.length}</b>Things built</div></div>${B('eStay','Go back and keep exploring','pri')}${B('eNew','Start a new castaway')}`;
   $('eStay').onclick=()=>{planeReset();PLANE.fuel=100;P.x=SITES.start.x;P.z=SITES.start.z;P.y=groundH(P.x,P.z);document.body.classList.remove('cine');overlay.hidden=true;G.state='play';G.endShown=false;$('hud').hidden=false;fadeFlash();last=performance.now();try{TK.saveNow(false)}catch(e){}};
   $('eNew').onclick=async()=>{TK.save=null;try{await TK.wipe()}catch(e){}location.reload()}}
@@ -4654,9 +4651,10 @@ const HUDL={key:'az_hud_v1',lay:null,edit:false,sel:null,drag:null,bar:null,
 function hudInset(){const e=document.createElement('div');e.style.cssText='position:fixed;visibility:hidden;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)';document.body.appendChild(e);const c=getComputedStyle(e),o=[parseFloat(c.paddingLeft)||0,parseFloat(c.paddingRight)||0];e.remove();return o}
 function hudDefaults(){const k=Math.max(.45,Math.min(1,innerHeight/820,innerWidth/620)),s=k<1?Math.max(innerHeight<600||innerWidth<600?.62:.75,k):1,ins=hudInset(),o={},/* the tool bar lies along the bottom: where the screen is too narrow for both, the thumbs' buttons move up above it */bar=innerWidth/2-172,
     upR=bar<Math.max(276*k+68*s,170*k+84*s)?62:0,upL=bar<36*k+142*s?62:0;
+  /* View sits under the body figure, whose size follows the screen */HUDL.def.pov.y=innerHeight<=500?132:innerWidth<=600?236:176;
   for(const id in HUDL.def){const d=HUDL.def[id],top=d.ay==='t',L={ax:d.ax,ay:d.ay,x:top?d.x:Math.round(d.x*k)+(d.ax==='l'?ins[0]:ins[1]),y:top?d.y:Math.round(d.y*k)+(id==='stickGhost'?upL:upR),s,o:1};if(top)L.s=1;
     if(OPT.lefty&&!top)L.ax=L.ax==='l'?'r':'l';o[id]=L}return o}
-function hudLoad(){let sv=null;try{sv=JSON.parse(localStorage.getItem(HUDL.key)||'null')}catch(e){}HUDL.lay=hudDefaults();if(sv&&typeof sv==='object')for(const id in HUDL.lay)if(sv[id])Object.assign(HUDL.lay[id],sv[id])}
+function hudLoad(){let sv=null;try{sv=JSON.parse(localStorage.getItem(HUDL.key)||'null')}catch(e){}HUDL.lay=hudDefaults();/* a layout saved before the body figure had View where it now stands */if(sv&&sv.pov&&sv.pov.ay==='t'&&sv.pov.ax==='l'&&sv.pov.x<110&&sv.pov.y<160)delete sv.pov;if(sv&&typeof sv==='object')for(const id in HUDL.lay)if(sv[id])Object.assign(HUDL.lay[id],sv[id])}
 function hudSave(){try{localStorage.setItem(HUDL.key,JSON.stringify(HUDL.lay))}catch(e){}}
 function hudReset(){try{localStorage.removeItem(HUDL.key)}catch(e){}HUDL.lay=hudDefaults();hudApply()}
 function hudApply(){if(!HUDL.lay)hudLoad();for(const id in HUDL.def){const el=$(id),L=HUDL.lay[id],d=HUDL.def[id],S=el.style;el.classList.add('hudc');el.dataset.hud=id;
@@ -4690,6 +4688,106 @@ function keyBar(fl){if(touchMode)return;if(!KB.el){const el=KB.el=document.creat
     :[['WASD','Move'],['Mouse','Look'],['Click','Use tool'],['RMB','Aim'],['Space','Jump'],['Shift','Run'],['Ctrl','Crouch'],['E','Use'],['Q','Tool'],['1-6','Pick tool'],['R','Turn piece'],['B','Bag'],['M','Map'],['Y','View'],['Alt','Cursor']];
   KB.el.innerHTML='<span class="k0"><b>?</b>Controls</span>'+L.map(([k,t])=>`<span><b>${k}</b>${t}</span>`).join('')}
 hudApply();
+
+/* ================= HEALTH AND MAP, FROM LOWER DELTA =================
+   Top left: the body figure (each part shows its own hurt) beside a panel of hearts and bars. Top right: a compass card pointing at where you are going,
+   and a round mini map that turns with you. Tapping the mini map opens the big one, which drags and zooms. */
+const BODYP={head:'M32 2.5c5 0 8.2 4 8.2 9.6S37 22 32 22s-8.2-4.3-8.2-9.9S27 2.5 32 2.5Z',torso:'M24.5 24.5C27 23 37 23 39.5 24.5L44.5 27.5L45.5 41L43 62.5H21L18.5 41L19.5 27.5Z',
+  ra:'M19 27.8L13.2 31.4L9.6 51.6L8.2 70.2L13.4 71.2L15.6 53L18.6 41.6Z',la:'M45 27.8L50.8 31.4L54.4 51.6L55.8 70.2L50.6 71.2L48.4 53L45.4 41.6Z',rl:'M21.4 64H31.2L30.6 92.5L30 123.5H22.2L22 92.5Z',ll:'M32.8 64H42.6L42 92.5L41.8 123.5H34L33.4 92.5Z'},
+  BM={bp:{head:1,torso:1,ra:1,la:1,rl:1,ll:1},el:{},last:-1,hearts:[]};
+{$('bodyM').firstElementChild.innerHTML=Object.keys(BODYP).map(k=>`<path class="p" data-k="${k}" d="${BODYP[k]}"/>`).join('');for(const e of $('bodyM').querySelectorAll('.p'))BM.el[e.dataset.k]=e;
+  const H=f=>`<svg viewBox="0 0 24 21"><path d="M12 20.5 2.6 11.6A5.8 5.8 0 0 1 12 4.3a5.8 5.8 0 0 1 9.4 7.3Z" fill="${f}" stroke="rgba(255,248,240,.85)" stroke-width="1.6"/></svg>`;
+  for(let i=0;i<5;i++){const d=document.createElement('div');d.className='ht';d.innerHTML=H('rgba(255,255,255,.12)')+'<div class="fill">'+H('#ff5a5f')+'</div>';$('hearts').appendChild(d);BM.hearts.push(d.lastElementChild)}}
+/* a knock lands on one part of the body: falls and boars take the legs, a shark whatever it can reach */
+function bodyWound(d,why){const B=BM.bp,w=why||'',leg=Math.random()<.5?'rl':'ll',k=/shark/.test(w)?(Math.random()<.7?leg:'torso'):/boar/.test(w)||!w||/fell|fall/i.test(w)?leg:['torso','ra','la',leg][Math.floor(Math.random()*4)];
+  B[k]=Math.max(.05,B[k]-d/100*2.4);const e=BM.el[k],b=$('bodyM');e.classList.remove('fl');b.classList.remove('hit');void b.offsetWidth;e.classList.add('fl');b.classList.add('hit')}
+const bodyCol=h=>h<.25?'#ff4a3a':h<.5?'#ff9a3a':h<.75?'#ffd24a':'#45f0a0';
+function bodyTick(){const B=BM.bp,hp=clamp(P.hp,0,100);if(BM.last>=0&&hp>BM.last)for(const k in B)B[k]=Math.min(1,B[k]+(hp-BM.last)/100*2.4);if(hp>=99.5)for(const k in B)B[k]=Math.min(1,B[k]+.02);BM.last=hp;
+  for(const k in B){const c=bodyCol(Math.min(B[k],hp/80)),e=BM.el[k];if(e._c!==c){e._c=c;e.style.fill=c}}
+  setTxt('bodyHp','HP '+Math.ceil(hp));setTxt('bodySt',P.food<=0?'Starving':P.water<=0?'Parched':P.food<25?'Hungry':P.water<25?'Thirsty':hp<30?'Hurt':P.stam<8?'Out of breath':'');
+  BM.hearts.forEach((e,i)=>e.style.width=(clamp(hp/20-i,0,1)*100).toFixed(0)+'%');
+  for(const[id,v]of[['Food',P.food],['Water',P.water],['Stam',P.stam]]){$('v'+id).style.width=clamp(v,0,100)+'%';const n=$('n'+id),t=String(Math.round(clamp(v,0,100)));if(n.textContent!==t)n.textContent=t;n.classList.toggle('low',v<25)}}
+
+/* ---- where you are heading: the card's needle points there. Tap the card for the next place on the list ---- */
+const NAV={id:null,cur:null};
+function navList(){const L=[],d=(x,z)=>Math.hypot(x-P.x,z-P.z);if(!PLANE.on)L.push({id:'plane',n:'To the sea plane',x:PLANE.x,z:PLANE.z});if(!inCity(P.x,P.z,40))L.push({id:'city',n:'To '+CITY.name,x:CITY.cx,z:CITY.cz});
+  let b=null,bd=1e9;SITES.crates.forEach((c,i)=>{if(!Q.seen[i]&&d(c.x,c.z)<bd){bd=d(c.x,c.z);b=c}});if(b)L.push({id:'wreck',n:'To the nearest wreck',x:b.x,z:b.z});
+  b=null;bd=1e9;for(const f of BUILDS)if(f.type==='fire'&&d(f.x,f.z)<bd){bd=d(f.x,f.z);b=f}if(b)L.push({id:'camp',n:'To your camp',x:b.x,z:b.z});L.push({id:'start',n:'To the landing beach',x:SITES.start.x,z:SITES.start.z});return L}
+function navPick(){const L=navList(),g=id=>L.find(t=>t.id===id);let t=NAV.id&&g(NAV.id);if(!t){NAV.id=null;t=(!Q.flown&&g('plane'))||(!Q.city&&g('city'))||g('wreck')||(PLANE.on?g('camp'):g('plane'))||L[0]}NAV.cur=t;return t}
+$('nav').onclick=()=>{const L=navList(),i=L.findIndex(t=>NAV.cur&&t.id===NAV.cur.id);NAV.id=L[(i+1)%L.length].id;navPick();hudT=0};
+function navText(){const t=navPick(),d=Math.hypot(t.x-P.x,t.z-P.z),h=Math.floor(G.tod),m=Math.floor((G.tod-h)*60);setTxt('navD',d<1000?Math.round(d)+' m':(d/1000).toFixed(2)+' km');setTxt('navT',t.n);setTxt('navC','Day '+G.day+' · '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0'))}
+
+/* ---- the ground, painted from the island's own height and plant maps ---- */
+const TCOL=[0,0,0];
+function terrainPaint(c,w,h,x0,z0,mpp){if(c.width!==w||c.height!==h){c.width=w;c.height=h}const g=c.getContext('2d'),im=g.createImageData(w,h),d=im.data,N=BN;
+  const mix=(k,a,b)=>a+(b-a)*k;
+  for(let y=0;y<h;y++){const wz=z0+(y+.5)*mpp,gz=(wz+HALF)/BS,j=Math.floor(gz),fz=gz-j;
+    for(let x=0;x<w;x++){const wx=x0+(x+.5)*mpp,gx=(wx+HALF)/BS,i=Math.floor(gx),fx=gx-i,o=(y*w+x)*4;let r=16,gg=84,b=140;
+      if(i>0&&j>0&&i<N-2&&j<N-2){const q=j*N+i,a0=(1-fx)*(1-fz),a1=fx*(1-fz),a2=(1-fx)*fz,a3=fx*fz,q1=q+1,q2=q+N,q3=q2+1,H0=HM[q],H1=HM[q1],H2=HM[q2],H3=HM[q3],e=H0*a0+H1*a1+H2*a2+H3*a3;
+        const lk=(LKID[q]?a0:0)+(LKID[q1]?a1:0)+(LKID[q2]?a2:0)+(LKID[q3]?a3:0);
+        if(e<0){const k=Math.sqrt(clamp(-e/16,0,1));r=mix(k,128,16);gg=mix(k,218,84);b=mix(k,216,140)}
+        else if(lk>.5){r=70;gg=158;b=188}
+        else{const veg=(BIO[q*4]*a0+BIO[q1*4]*a1+BIO[q2*4]*a2+BIO[q3*4]*a3)/255,ash=(BIO[q*4+1]*a0+BIO[q1*4+1]*a1+BIO[q2*4+1]*a2+BIO[q3*4+1]*a3)/255,sx=((H0+H2)-(H1+H3))/(2*BS),sz=((H0+H1)-(H2+H3))/(2*BS),
+            sh=clamp(1-(sx+sz)*.42,.5,1.28),bare=Math.max(ash,(e>4?clamp((Math.abs(sx)+Math.abs(sz))*.9-.9,0,1):0)*(1-veg));
+          r=mix(bare,mix(veg,234,98),98)*sh;gg=mix(bare,mix(veg,214,140),92)*sh;b=mix(bare,mix(veg,170,66),84)*sh;if(BIO[q*4+2]>80){r=255;gg=120;b=30}}
+        const cx=wx-CITY.cx,cz=wz-CITY.cz;if(e>0&&Math.abs(cx)<CITY.hw&&Math.abs(cz)<CITY.hd&&veg0(q)<140){const u=(((cx+CITY.hw)%CITY.px)+CITY.px)%CITY.px,v=(((cz+CITY.hd)%CITY.pz)+CITY.pz)%CITY.pz,rd=mpp<14&&Math.min(u,CITY.px-u,v,CITY.pz-v)<Math.max(CITY.rw,mpp*.6);r=rd?92:176;gg=rd?96:176;b=rd?104:172}
+        else if(e>0&&Math.abs(wx-CITY.run.x)<CITY.run.hl&&Math.abs(wz-CITY.run.z)<Math.max(CITY.run.hw,mpp*.7)){r=78;gg=82;b=90}}
+      d[o]=r;d[o+1]=gg;d[o+2]=b;d[o+3]=255}}
+  g.putImageData(im,0,0)}
+const veg0=q=>BIO[q*4];
+/* rivers, lava and the city's roofs over it, with X and Z turning the world into canvas points */
+function mapLines(g,X,Z,k,near){g.lineCap=g.lineJoin='round';g.strokeStyle='rgb(70,158,188)';const W=g.canvas.width,H=g.canvas.height;
+  for(const r of RIV){let on=false;g.beginPath();const st=k<.05?3:1;for(let q=0;q<r.n;q+=st){const x=X(r.p[q*5]),y=Z(r.p[q*5+1]),inn=x>-60&&y>-60&&x<W+60&&y<H+60;if(inn){on?g.lineTo(x,y):g.moveTo(x,y);on=true}else on=false}g.lineWidth=Math.max(near?2:1,r.p[(r.n-1)*5+4]*2*k*.8);g.stroke()}
+  for(const L of[LAVA.old,LAVA.streams])for(const s of L){const hd=L===LAVA.old?s.pts.length-1:lavaHead(s,G.t);g.strokeStyle=L===LAVA.old?'#2a2626':'#ff6a1a';g.lineWidth=Math.max(2,s.w*k*1.4);g.beginPath();for(let i=0;i<=hd;i++){const p=s.pts[i];i?g.lineTo(X(p.x),Z(p.z)):g.moveTo(X(p.x),Z(p.z))}g.stroke()}
+  if(k>.12){g.fillStyle='rgba(74,80,96,.85)';for(const b of CITY.b){if(b.kind===3)continue;const x=X(b.x-b.w/2),y=Z(b.z-b.d/2),w=b.w*k,h=b.d*k;if(x>W||y>H||x+w<0||y+h<0)continue;g.fillRect(x,y,w,h)}}}
+
+/* ---- the round mini map ---- */
+const mini=$('mini'),MCT=mini.getContext('2d'),MDPR=Math.min(2,window.devicePixelRatio||1),MM={c:document.createElement('canvas'),x:1e9,z:0,rad:0,t:0,range:105,trail:[],tt:0,age:0};mini.width=mini.height=Math.round(118*MDPR);
+mini.onclick=()=>openPanel('map');
+function miniTile(){const rad=MM.range*1.5;MM.x=P.x;MM.z=P.z;MM.rad=rad;MM.age=0;const n=176,mpp=rad*2/n,x0=P.x-rad,z0=P.z-rad;terrainPaint(MM.c,n,n,x0,z0,mpp);const g=MM.c.getContext('2d'),k=1/mpp,X=x=>(x-x0)*k,Z=z=>(z-z0)*k;mapLines(g,X,Z,k,true);
+  if(rad<420){g.fillStyle='rgba(38,84,40,.75)';const T=TREES,r=Math.max(1,2.1*k);g.beginPath();for(let i=0;i<T.x.length;i++){if(T.alive[i]!==1)continue;const dx=T.x[i]-P.x,dz=T.z[i]-P.z;if(dx>rad||dx<-rad||dz>rad||dz<-rad)continue;const a=X(T.x[i]),b=Z(T.z[i]);g.moveTo(a+r,b);g.arc(a,b,r,0,TAU)}g.fill()}}
+function hudFrame(dt){MM.tt-=dt;if(MM.tt<=0){MM.tt=.5;const l=MM.trail[MM.trail.length-1];if(!l||Math.hypot(P.x-l[0],P.z-l[1])>8){MM.trail.push([P.x,P.z]);if(MM.trail.length>60)MM.trail.shift()}}
+  MM.age+=dt;MM.t-=dt;if(MM.t>0)return;MM.t=.05;
+  /* the compass card */const sy=Math.sin(P.cy),cy=Math.cos(P.cy),ang=(dx,dz)=>Math.atan2(-dx*cy+dz*sy,dx*sy+dz*cy),t=NAV.cur;if(t)$('needle').style.transform=`rotate(${ang(t.x-P.x,t.z-P.z).toFixed(3)}rad)`;$('nN').style.transform=`rotate(${ang(0,-1).toFixed(3)}rad)`;
+  /* in the air you see further */const want=PLANE.on&&PLANE.air?700:P.glide?240:105;MM.range+=(want-MM.range)*.12;if(Math.abs(want-MM.range)<1)MM.range=want;
+  const mv=Math.hypot(P.x-MM.x,P.z-MM.z);if(mv>MM.rad*.3||MM.rad<MM.range*1.31||MM.rad>MM.range*2.4||MM.age>12)miniTile();
+  const W=mini.width,R=W/2,c=MCT,u=MDPR,k=(R-5*u)/MM.range,toS=(x,z)=>{const dx=x-P.x,dz=z-P.z;return[R+(-dx*cy+dz*sy)*k,R-(dx*sy+dz*cy)*k]},inR=(s,m)=>Math.hypot(s[0]-R,s[1]-R)<R-(m||0),
+    dot=(x,z,r,col)=>{const s=toS(x,z);if(!inR(s))return;c.fillStyle=col;c.beginPath();c.arc(s[0],s[1],r*u,0,TAU);c.fill()};
+  c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,W);c.save();c.beginPath();c.arc(R,R,R-1,0,TAU);c.clip();c.globalAlpha=.9;
+  {const n=MM.c.width,q=MM.rad*2/n*k,o=toS(MM.x-MM.rad,MM.z-MM.rad);c.setTransform(-cy*q,-sy*q,sy*q,-cy*q,o[0],o[1]);c.imageSmoothingEnabled=true;c.drawImage(MM.c,0,0);c.setTransform(1,0,0,1,0,0);c.globalAlpha=1}
+  c.strokeStyle='rgba(255,248,240,.28)';c.lineWidth=u;for(const f of[1/3,2/3]){c.beginPath();c.arc(R,R,(R-5*u)*f,0,TAU);c.stroke()}
+  if(MM.trail.length>1&&!PLANE.on){c.strokeStyle='rgba(255,106,82,.7)';c.lineWidth=1.4*u;c.setLineDash([3*u,3*u]);c.beginPath();MM.trail.forEach((p,i)=>{const s=toS(p[0],p[1]);i?c.lineTo(s[0],s[1]):c.moveTo(s[0],s[1])});c.lineTo(R,R);c.stroke();c.setLineDash([])}
+  for(const b of BUILDS){if(b.type==='fire')dot(b.x,b.z,3.2,b.out?'#8a6a4a':'#ffa040');else{const s=toS(b.x,b.z);if(inR(s)){c.fillStyle='#8a5a30';c.fillRect(s[0]-1.6*u,s[1]-1.6*u,3.2*u,3.2*u)}}}
+  if(!PLANE.on)for(const a of AN){if(a.dead||a.type==='gull')continue;const dx=a.x-P.x,dz=a.z-P.z;if(dx*dx+dz*dz>MM.range*MM.range)continue;const bad=a.type==='shark'||a.type==='boar';dot(a.x,a.z,bad?2.8:2.1,bad?'#e8322e':'#fff3d6')}
+  for(const n of NPCS)if(!n.dead)dot(n.x,n.z,2.5,'#9fe07a');SITES.crates.forEach((q,i)=>dot(q.x,q.z,3.2,Q.seen[i]?'#a98a6a':'#ffd860'));
+  if(!PLANE.on){const s=toS(PLANE.x,PLANE.z);if(inR(s)){c.save();c.translate(s[0],s[1]);c.rotate(-ang(Math.sin(PLANE.yaw||0),Math.cos(PLANE.yaw||0))*-1);c.strokeStyle='#fff';c.lineCap='round';c.lineWidth=4.4*u;const pl=()=>{c.beginPath();c.moveTo(0,-5*u);c.lineTo(0,5*u);c.moveTo(-5.5*u,-1.5*u);c.lineTo(5.5*u,-1.5*u);c.moveTo(-2.4*u,4.6*u);c.lineTo(2.4*u,4.6*u);c.stroke()};pl();c.strokeStyle='#2a6cff';c.lineWidth=2.2*u;pl();c.restore()}}
+  c.restore();
+  const rim=(x,z,col,lab)=>{const s=toS(x,z),dx=s[0]-R,dy=s[1]-R,d=Math.hypot(dx,dy)||1;if(d<R-6*u&&!lab)return;const rr=lab?R-8*u:R-19*u,px=R+dx/d*rr,py=R+dy/d*rr;c.fillStyle=col;c.beginPath();c.arc(px,py,(lab?6.5:4)*u,0,TAU);c.fill();if(!lab){c.strokeStyle='rgba(40,24,20,.6)';c.lineWidth=u;c.stroke()}else{c.fillStyle='#0b3038';c.font=`700 ${8*u}px -apple-system,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(lab,px,py+.5*u)}};
+  if(t)rim(t.x,t.z,'#ffd27a');rim(P.x,P.z-1e5,'#fff8f0','N');mapArrow(c,R,R,PLANE.on?ang(Math.sin(PLANE.yaw||0),Math.cos(PLANE.yaw||0)):ang(Math.sin(P.yaw),Math.cos(P.yaw)),6*u,u);
+  c.strokeStyle='rgba(255,236,220,.6)';c.lineWidth=1.2*u;c.beginPath();c.arc(R,R,R-1.5*u,0,TAU);c.stroke()}
+function mapArrow(c,x,y,a,s,u){c.save();c.translate(x,y);c.rotate(a);c.beginPath();c.moveTo(0,-s);c.lineTo(s*.7,s*.75);c.lineTo(0,s*.35);c.lineTo(-s*.7,s*.75);c.closePath();c.fillStyle='#ff6a52';c.strokeStyle='#fff8f0';c.lineWidth=1.6*u;c.lineJoin='round';c.fill();c.stroke();c.restore()}
+
+/* ---- the big map: drag to move it, pinch, the wheel or + and - to zoom ---- */
+const MAPV={cx:0,cz:0,k:0,c:document.createElement('canvas'),raf:0};
+const MAPHTML=()=>`<h2>The islands</h2><div class="mapw"><canvas id="mapc" aria-label="Map of the islands"></canvas><div class="mapctl"><button type="button" id="mzin" aria-label="Zoom in">+</button><button type="button" id="mzout" aria-label="Zoom out">−</button><button type="button" id="mzme" aria-label="Centre on you">Me</button><button type="button" id="mzall" aria-label="See everything">All</button></div></div>
+<div class="legend"><span><i style="background:#ff6a52"></i>You</span><span><i style="background:#2a6cff"></i>Sea plane</span><span><i style="background:#ffa040"></i>Campfire</span><span><i style="background:#8a5a30"></i>What you built</span><span><i style="background:#9fe07a"></i>Settlers</span><span><i style="background:#ffd860"></i>Wreck</span><span><i style="background:#b0b0ac"></i>${CITY.name}</span></div>`;
+function mapOpen(){const cv=$('mapc'),r=()=>cv.getBoundingClientRect(),fitK=()=>{const q=r();return Math.min(q.width,q.height)/WS},draw=()=>{if(!MAPV.raf)MAPV.raf=requestAnimationFrame(()=>{MAPV.raf=0;mapDraw()})},
+    zoom=(f,px,py)=>{const q=r();if(px==null){px=q.width/2;py=q.height/2}const k0=MAPV.k,k1=clamp(k0*f,fitK(),2.5),wx=MAPV.cx+(px-q.width/2)/k0,wz=MAPV.cz+(py-q.height/2)/k0;MAPV.k=k1;MAPV.cx=wx-(px-q.width/2)/k1;MAPV.cz=wz-(py-q.height/2)/k1;draw()};
+  MAPV.k=Math.max(fitK()*5,.05);MAPV.cx=P.x;MAPV.cz=P.z;$('mzin').onclick=()=>zoom(1.7);$('mzout').onclick=()=>zoom(1/1.7);$('mzme').onclick=()=>{MAPV.cx=P.x;MAPV.cz=P.z;MAPV.k=Math.max(MAPV.k,.12);draw()};$('mzall').onclick=()=>{MAPV.k=fitK();MAPV.cx=MAPV.cz=0;draw()};
+  const pts=new Map();cv.addEventListener('pointerdown',e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}pts.set(e.pointerId,{x:e.clientX,y:e.clientY})});
+  cv.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const two=pts.size>=2,o=two?[...pts.entries()].find(a=>a[0]!==e.pointerId)[1]:null,d0=two?Math.hypot(p.x-o.x,p.y-o.y):0,dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;const n=two?2:1;MAPV.cx-=dx/MAPV.k/n;MAPV.cz-=dy/MAPV.k/n;
+    if(two&&d0>8){const q=r();zoom(Math.hypot(p.x-o.x,p.y-o.y)/d0,(p.x+o.x)/2-q.left,(p.y+o.y)/2-q.top)}draw()});
+  const up=e=>pts.delete(e.pointerId);cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('wheel',e=>{e.preventDefault();const q=r();zoom(e.deltaY<0?1.25:.8,e.clientX-q.left,e.clientY-q.top)},{passive:false});mapDraw()}
+function mapDraw(){const cv=$('mapc');if(!cv)return;const q=cv.getBoundingClientRect(),u=MDPR,W=Math.round(q.width*u),H=Math.round(q.height*u);if(!W||!H)return;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  const hx=q.width/2/MAPV.k,hz=q.height/2/MAPV.k;MAPV.cx=clamp(MAPV.cx,-HALF+Math.min(hx,HALF),HALF-Math.min(hx,HALF));MAPV.cz=clamp(MAPV.cz,-HALF+Math.min(hz,HALF),HALF-Math.min(hz,HALF));
+  const g=cv.getContext('2d'),k=MAPV.k*u,X=x=>W/2+(x-MAPV.cx)*k,Z=z=>H/2+(z-MAPV.cz)*k,s=Math.max(1,Math.sqrt(W*H/130000)),w=Math.ceil(W/s),h=Math.ceil(H/s);terrainPaint(MAPV.c,w,h,MAPV.cx-W/2/k,MAPV.cz-H/2/k,s/k);g.imageSmoothingEnabled=true;g.drawImage(MAPV.c,0,0,w*s,h*s);mapLines(g,X,Z,k,false);
+  const dot=(x,z,r,c)=>{g.fillStyle=c;g.strokeStyle='#fff';g.lineWidth=1.3*u;g.beginPath();g.arc(X(x),Z(z),r*u,0,TAU);g.fill();g.stroke()},lab=(t,x,y)=>{g.font=`700 ${12*u}px system-ui,sans-serif`;g.textAlign='center';g.lineWidth=3*u;g.lineJoin='round';g.strokeStyle='rgba(6,32,42,.75)';g.strokeText(t,x,y);g.fillStyle='#fff';g.fillText(t,x,y)};
+  for(const b of BUILDS)if(b.type!=='fire'){const a=Math.max(2.5*u,1.6*k);g.fillStyle='#8a5a30';g.fillRect(X(b.x)-a/2,Z(b.z)-a/2,a,a)}for(const b of BUILDS)if(b.type==='fire')dot(b.x,b.z,4,'#ffa040');for(const n of NPCS)if(!n.dead)dot(n.x,n.z,3,'#9fe07a');SITES.crates.forEach((c,i)=>dot(c.x,c.z,4.5,Q.seen[i]?'#a98a6a':'#ffd860'));
+  lab(CITY.name,X(CITY.cx),Z(CITY.cz-CITY.hd)-7*u);
+  if(!PLANE.on){const x=X(PLANE.x),y=Z(PLANE.z),pl=()=>{g.beginPath();g.moveTo(x-7*u,y);g.lineTo(x+7*u,y);g.moveTo(x,y-7*u);g.lineTo(x,y+7*u);g.stroke()};g.strokeStyle='#fff';g.lineWidth=5.5*u;pl();g.strokeStyle='#2a6cff';g.lineWidth=3*u;pl()}
+  const yw=PLANE.on?PLANE.yaw||0:P.yaw;mapArrow(g,X(P.x),Z(P.z),Math.PI-yw,9*u,u);
+  {const bar=[50,100,250,500,1000,2500,5000].find(m=>m*k>50*u)||5000,L=bar*k;g.strokeStyle='#fff';g.lineWidth=2*u;g.beginPath();g.moveTo(12*u,H-18*u);g.lineTo(12*u,H-12*u);g.lineTo(12*u+L,H-12*u);g.lineTo(12*u+L,H-18*u);g.stroke();lab(bar<1000?bar+' m':bar/1000+' km',12*u+L/2,H-20*u)}lab('N',W/2,16*u)}
+addEventListener('resize',()=>{if(panelKind==='map'&&$('mapc'))mapDraw()});
 
 /* ================= THINKABLE ACCOUNTS (the same system as Lower Delta) ================= */
 function tkEsc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -4854,7 +4952,7 @@ let autoSave=45;
     t0=performance.now();buildMeshes();stacksPlace();cityPlace();lt('meshes',t0);t0=performance.now();spawnAnimals();lt('animals',t0);t0=performance.now();setQual(QUAL);lt('qual',t0);lt('total',tA);$('loadB').style.width='100%';await tick()}
   catch(e){console.error(e);$('load').hidden=true;const f=$('fail');f.hidden=false;f.textContent='Azxis could not start its graphics on this device ('+(e&&e.message||e)+').';return}
   worldReady=true;G.state='title';patchUpdate(SITES.plane.x,SITES.plane.z,true);$('load').hidden=true;requestAnimationFrame(frame);
-  if(TEST){window.DBG={TK,HUDL,hudEdit,hudApply,hudReset,crouchPress,fpSet,STICK,LOOK,OPT,reefBuild,reefAt,reefTop,SURF_LOADED:()=>SURF_LOADED,sennaDevoted,sennaSwim,CTRL,takeControl,releaseControl,mkRock,wDepth,sennaLove,reviveSettler,FALLEN,fallenKeep,REVIVE,pedsSave,pedsInit,pedsSaved:()=>PEDS_SAVED,FALLEN,fallenKeep,REVIVE,npcAsk,npcBrief,startSwim,swimSpot,SWIMM:()=>SWIMM,REL,startHunt,startChop,npcAct,npcTags,wildTick,campRomance,persona,PEDS,NPCS,offlineAsk,fondOf,setFond,surf:()=>SURF_LOADED,setQual,bench(n,q){if(q!==undefined)setQual(q);DPR=1;DYNR.k=1;applyDpr=()=>{};PROF.on=false;for(const m of DYN.values())m.clear();sceneUpdate(P.x,P.z);patchUpdate(P.x,P.z);cameraTick(.016);playerDraw();npcDraw();buildDraw();animalsDraw();sitesDraw();renderFrame();sync();PROF.on=true;PROF.t={};const t0=performance.now();for(let i=0;i<n;i++)renderFrame();sync();const ms=(performance.now()-t0)/n;PROF.on=false;
+  if(TEST){window.DBG={TK,BM,NAV,MM,MAPV,hudFrame,miniTile,mapDraw,terrainPaint,hurtPlayer,openPanel,closePanel,HUDL,hudEdit,hudApply,hudReset,crouchPress,fpSet,STICK,LOOK,OPT,reefBuild,reefAt,reefTop,SURF_LOADED:()=>SURF_LOADED,sennaDevoted,sennaSwim,CTRL,takeControl,releaseControl,mkRock,wDepth,sennaLove,reviveSettler,FALLEN,fallenKeep,REVIVE,pedsSave,pedsInit,pedsSaved:()=>PEDS_SAVED,FALLEN,fallenKeep,REVIVE,npcAsk,npcBrief,startSwim,swimSpot,SWIMM:()=>SWIMM,REL,startHunt,startChop,npcAct,npcTags,wildTick,campRomance,persona,PEDS,NPCS,offlineAsk,fondOf,setFond,surf:()=>SURF_LOADED,setQual,bench(n,q){if(q!==undefined)setQual(q);DPR=1;DYNR.k=1;applyDpr=()=>{};PROF.on=false;for(const m of DYN.values())m.clear();sceneUpdate(P.x,P.z);patchUpdate(P.x,P.z);cameraTick(.016);playerDraw();npcDraw();buildDraw();animalsDraw();sitesDraw();renderFrame();sync();PROF.on=true;PROF.t={};const t0=performance.now();for(let i=0;i<n;i++)renderFrame();sync();const ms=(performance.now()-t0)/n;PROF.on=false;
     let tris=0,cast=0,inst=0;const top=[];for(const m of OBJ){if(!m.n||m.vm)continue;const t=m.n*m.count/3;tris+=t;inst+=m.n;if(m.cast)cast+=t;top.push([Math.round(t),m.n,m.count/3])}top.sort((a,b)=>b[0]-a[0]);const o={ms:Math.round(ms),tris:Math.round(tris),castTris:Math.round(cast),inst,w:VIEWPORT.w,h:VIEWPORT.h,q:QUAL,top:top.slice(0,6)};for(const k in PROF.t)o[k]=Math.round(PROF.t[k]/n);return o},step(n,dt){for(let i=0;i<n;i++){for(const m of DYN.values())m.clear();playStep(dt||1/60)}},LAKES,RIV,HYD,POST,CAN,canInit,groundN,digTick,treeCells,INT,intUse,enterBuilding,leaveBuilding,cityHit,personAt,hurtPerson,peopleNear,FARM,cropTick,cropUse,cropOf,REEF,noise,seaTick,reefBuild,fishArrow,fishUse,schoolSpawn,splash,CHOP,treeChop,axeHit,fallTick,FALL,closeMesh,trunkProf,M3,MUS,musStep,DIG,DG,SHV,shovelStart,shovelTick,shovelTarget,digBite,digDrop,digDepth,digTile,digOff,holeAt,digWhy,groundH0,digSave,digLoad,collectSave,applySave,patchUpdate,PATCH,setTool,nearestUse,useThing,CROWD_M:()=>CROWD_M,HUMAN_X:()=>HUMAN_X,FALLS,PART,fallsTick,detail,hBase,penZ,PN0,PN1,LKID,hmI,freshAt,waterLevelAt,riverAt,RIP,ripAdd,FRW,MCX,MCZ,MA,MB,HM,BN,BS,nearestUse,useThing,collectSave,applySave,hurtPlayer,npcRestore,npcAdd,RESTORE,TK,CITY,PEDS,pedsTick,cityHit,cityTop,inCity,npcBrief,npcAsk,campPlan,OPT,buildsChanged,mkStack,mkArch,mkHuman,NPCS,STORE,CAMPS,ROLE,npcSpawn,npcTick,npcDraw,npcEvent,npcSched,campOf,campRefresh,navPath,navBlocked,MOVE,moveAim,moveAct,standH,PIECE,openPanel,closePanel,ROCKS,npcSave,npcLoad,gait,ARROWS,STONES,COCOS,FALL,G,P,CAM,ENV,INV,Q,AN,TREES,SITES,VOLC,LAVA,BUILDS,INPUT,groundH,begin,erupt,make,PLANE,BUILD,PIECES,AIM,SCN,sceneUpdate,WX,ISLE,linAt,bioAt,VX,VZ,LAKEH,weatherTick,planeBoard,planeExit,planeReset,buildAim,buildPlace,setTool,MESH,HUMAN,seaLevelAt,frame1(dt){last=performance.now()-(dt||16);},lavaPaint,hBase,TK,sceneUpdate,SCN};const i=$('intro');if(i)i.remove();if(!TEST.portal){begin()}window.READY=true;if(!TEST.portal)return}
   /* after the Thinkable logo: the login portal, then the island */
   const wait=()=>{if($('intro')){setTimeout(wait,250);return}if(!TK.shown){TK.shown=true;TK.open('home',false)}};setTimeout(wait,300)})();
