@@ -754,7 +754,11 @@ float leafCut(float m,vec3 U,inout vec3 alb){float a=1.;
     else{a=step(.5,min(t.a*(1.+lod*.25),1.3)-fr);alb*=t.rgb*2.1*(.7+.45*texture(uNoise,q*.4+sd*1.7).g);}
 #endif
   }
-  else if(m<3.995){a=1.;}
+  else if(m<3.995){a=1.;if(m>3.55){/* one cherry petal: narrow at its foot, round shoulders, a notch at the tip */float u=U.x,v=U.y,av=abs(v),wd=mix(.14,.94,smoothstep(-.05,.62,u))*sqrt(clamp((1.02-u)*2.7,0.,1.)),nt=.90+.1*smoothstep(0.,.22,av);a=step(av,wd)*step(u,nt);
+#ifndef SHADOWPASS
+    alb*=mix(vec3(.80,.15,.32),vec3(1.,.55,.69),smoothstep(.0,.55,u+.06*av))*mix(1.,1.08,smoothstep(.5,1.,u))*(1.-.30*smoothstep(.72,1.,av/max(wd,.01)))*(.965+.035*cos(v*26.));alb=mix(alb,vec3(.95,.62,.12),step(u,.2)*step(av,.07)+step(.27,u)*step(u,.34)*step(abs(av-.10),.05));
+#endif
+  }}
   else if(m<4.995){
 #ifndef SHADOWPASS
     float c=fract(U.y*6.+texture(uNoise,vec2(U.y*1.7,U.x*.25)).r*5.);a=step(c,.86)*step(U.x,.9+.1*sin(U.y*37.+c*9.));alb*=.62+.6*c;
@@ -1019,10 +1023,11 @@ void main(){treeClip();float m=vU.z;
   if(uCutN>0&&m>.05&&m<.5&&int(m*20.+.5)==2){for(int k=0;k<6;k++){if(k>=uCutN)break;vec4 A=uCut[k*2],B=uCut[k*2+1];vec3 q=vP-A.xyz;if(dot(q.xz,q.xz)>B.z*B.z)continue;float sd=q.x*sin(A.w)+q.z*cos(A.w);if(sd>B.x&&q.y>=-.004&&q.y<=sd-B.x+.004)discard;}}
   vec3 alb=vC;vec3 N=normalize(vN);vec3 Vv=uCam-vP;float dist=length(Vv);vec3 V=Vv/dist;
   float spec=.04,gloss=30.,wrapk=0.,sss=0.,rim=0.;vec3 emi=vec3(0.);
-  float leafAO=1.,hs=0.,petl=0.;
+  float leafAO=1.,hs=0.,petl=0.;if(m>9.2&&texture(uNoise,vU.xy*1.9+vC.rg*3.).g*.6+texture(uNoise,vU.xy*.9).r*.4>mix(.27,1.,smoothstep(3.,10.,dist)))discard;
+  /* a flat spray seen edge-on would look like paper: let it vanish */if(m>7.5&&dist<45.){float ga=abs(dot(normalize(cross(dFdx(vR),dFdy(vR))),V));if(ga<.10+.34*texture(uNoise,vU.xy*.9+vC.rg).g)discard;}
   if(m>.5){if(leafCut(m,vU,alb)<.5)discard;
     /* real leaves are darker and less yellow than they look in memory; and the inside of a crown, shaded by the leaves around it, is darker still */
-    bool blo=m>8.5||(m<2.5&&m>1.9&&vC.r>vC.g*1.12)||(m>3.2&&m<3.5);float l=dot(alb,vec3(.3,.59,.11));if(!blo)alb=mix(vec3(l),alb,.76)*vec3(.82,.8,.72);leafAO=uShade>.5?.5+.5*smoothstep(-.02,.34,vL.y):.42+.58*smoothstep(.25,3.4,length(vL.xz));
+    bool blo=m>8.5||(m<2.5&&m>1.9&&vC.r>vC.g*1.12)||(m>3.2&&m<3.95);float l=dot(alb,vec3(.3,.59,.11));if(!blo)alb=mix(vec3(l),alb,.76)*vec3(.82,.8,.72);leafAO=uShade>.5?.5+.5*smoothstep(-.02,.34,vL.y):.42+.58*smoothstep(.25,3.4,length(vL.xz));
     if(m>5.5&&m<6.5){/* standing grass takes the colour of the sward it grows from: greener where it is damp, straw where it has dried */float mc=texture(uNoise,vP.xz*.0017+.31).r*.6+texture(uNoise,vP.xz*.0051+.77).g*.4,ng=texture(uNoise,vP.xz*.0071).g;alb*=mix(vec3(.62,.80,.46),vec3(1.02,1.03,.70),clamp(ng*.7+mc*.6-.15,0.,1.))*mix(1.,.66,smoothstep(8.,56.,dist));{float lg=dot(alb,vec3(.3,.59,.11));alb=lg+(alb-lg)*1.06;}leafAO=.62+.38*smoothstep(0.,.3,vL.y);}
     if(blo)leafAO=.5+.5*leafAO;petl=blo&&m>3.5?1.:0.;if(m<2.995)alb*=mix(vec3(1.),blo?vec3(.86):vec3(.55,.60,.62),smoothstep(120.,700.,dist));}
   else if(vC.r>1.9){/* lamplight behind paper */emi=vC*vec3(1.,.95,.9);alb*=.1;}
@@ -1880,7 +1885,8 @@ function mkLeaf(seed,style,lod){const g=new Geo();g.surf=SF.bark;const R=mulberr
 function leafOn(g,p,d,sz,col,sw){let sx=d[2],sz_=-d[0];const l=Math.hypot(sx,sz_);if(l<.05){sx=1;sz_=0}else{sx/=l;sz_/=l}const w=sz*.36,ex=p[0]+d[0]*sz*1.06,ey=p[1]+d[1]*sz*1.06-sz*.17,ez=p[2]+d[2]*sz*1.06,y0=p[1]+sz*.05,c0=cmul(col,.82),c1=cmul(col,1.1);
   const a=g.v(p[0]-sx*w,y0,p[2]-sz_*w,c0,sw*.6,0,-1,7),b=g.v(ex-sx*w,ey,ez-sz_*w,c1,sw*1.2,1,-1,7),c=g.v(ex+sx*w,ey,ez+sz_*w,c1,sw*1.2,1,1,7),e=g.v(p[0]+sx*w,y0,p[2]+sz_*w,c0,sw*.6,0,1,7);g.quad(a,b,c,e)}
 /* a leafy twig: one card folded along its stem, drooping toward the tip */
-function sprayOn(g,R,p,d,L,S,cy,la,lb,cd=8){const v=vnorm(d);let sx=v[2],sz=-v[0];const l=Math.hypot(sx,sz)||1;sx/=l;sz/=l;const ro=(R()-.5)*.9,cr=Math.cos(ro),sr=Math.sin(ro),nx=-v[1]*sz,ny=Math.hypot(v[0],v[2]),nz=v[1]*sx,ax=sx*cr+nx*sr,ay=ny*sr,az=sz*cr+nz*sr,w=L*.44,dr=.1+R()*.16,fl=R()<.5,rad=Math.hypot(p[0]/S.cr,(p[1]-cy)/S.ch,p[2]/S.cr),ao=cd===9?.66+.3*smooth(.25,1,rad)*smooth(-1,.3,(p[1]-cy)/S.ch)+.1*R():.42+.6*smooth(.3,1.05,rad)*smooth(-.9,.4,(p[1]-cy)/S.ch)+.1*R(),c=cmul(cmix(la,lb,clamp((p[1]-cy)/S.ch*.5+.45+R()*.35,0,1)),ao),v0=g.nv,sw=.14+.1*rad,n=R()<.5?1:-1;
+function sprayOn(g,R,p,d,L,S,cy,la,lb,cd=8){const v=vnorm(d);let sx=v[2],sz=-v[0];const l=Math.hypot(sx,sz)||1;sx/=l;sz/=l;const ro=(R()-.5)*.9,cr=Math.cos(ro),sr=Math.sin(ro),nx=-v[1]*sz,ny=Math.hypot(v[0],v[2]),nz=v[1]*sx,ax=sx*cr+nx*sr,ay=ny*sr,az=sz*cr+nz*sr,w=L*.44,dr=.1+R()*.16,fl=R()<.5,rad=Math.hypot(p[0]/S.cr,(p[1]-cy)/S.ch,p[2]/S.cr),ao=cd>=9?.66+.3*smooth(.25,1,rad)*smooth(-1,.3,(p[1]-cy)/S.ch)+.1*R():.42+.6*smooth(.3,1.05,rad)*smooth(-.9,.4,(p[1]-cy)/S.ch)+.1*R(),c=cmul(cmix(la,lb,clamp((p[1]-cy)/S.ch*.5+.45+R()*.35,0,1)),ao),v0=g.nv,sw=.14+.1*rad,n=R()<.5?1:-1;
+  if(g.rec)g.rec.push({p,v,L,a:[ax,ay,az],w,dr,sw:sw*1.1});
   for(const t of[0,1])for(const q of[-1,0,1])g.N[3*g.v(p[0]+v[0]*L*t+ax*w*q,p[1]+v[1]*L*t+ay*w*q-dr*L*t*t-(q?.12*w:0),p[2]+v[2]*L*t+az*w*q,c,sw*(.7+.6*t),t*.985+.005,.5+(fl?q:-q)*.49,cd)+1]=1;g.quad(v0,v0+1,v0+4,v0+3);g.quad(v0+1,v0+2,v0+5,v0+4)}
 const vnorm=v=>{const l=Math.hypot(v[0],v[1],v[2])||1;return[v[0]/l,v[1]/l,v[2]/l]};
 /* a close-up tree: trunk, limbs, boughs and twigs, with every leaf attached to a twig */
@@ -2354,7 +2360,7 @@ function swimInit(){SWIMM={f:[],m:[]};for(const[fem,list,key]of[[1,SWIM_SUITS,'f
 
 /* ================= cherry trees, flower meadows, lanterns, butterflies =================
    Cherry trees are type 5. They are added after every other tree, so the numbers that saved games use for the older trees never change. */
-const SAK={i0:0,av:[],lan:[],near:[],fly:[],step:[]};
+const SAK={i0:0,av:[],lan:[],near:[],fly:[],step:[],pet:[]};
 function sakuraGen(){const R=mulberry(SEED+2027),hm=(x,z)=>clamp(Math.round((z+HALF)/BS),0,BN-1)*BN+clamp(Math.round((x+HALF)/BS),0,BN-1),st=SITES.start;SAK.i0=TREES.n;
   const wet=(x,z,m)=>LKID[hm(x,z)]||(RMASK[rmI(x,z)]&&riverAt(x,z)&&R_.d<R_.hw+m),
   ok=(x,z,gap,wm)=>{const h=groundH(x,z);if(h<2.1||h>760||wet(x,z,wm===undefined?2.5:wm))return false;const i=hm(x,z);if(BIO[i*4+1]>90||ISLE[i]===1||ISLE[i]===3||(ISLE[i]===4&&cityMask(x,z)>.02)||groundN(x,z,2)[1]<.84||Math.hypot(x-st.x,z-st.z)<15)return false;
@@ -2390,10 +2396,26 @@ function mkSakura(seed,lod){const g=new Geo(),R=mulberry(seed),S=SAKS,bark=C(S.b
       tube(g,[A,m,B],.05,.016,lod?3:4,bark,.05,.12,{cap:false});
       for(let w=0;w<(lod?3:5);w++){const t=.25+w*(lod?.3:.18),P=[lerp(A[0],B[0],t),lerp(A[1],B[1],t)+.2*Math.sin(t*3.1),lerp(A[2],B[2],t)],d=vnorm([out[0]+(R()-.5)*1.8,out[1]*.4+(R()-.35)*1.1,out[2]+(R()-.5)*1.8]);if(!lod){const Q=[P[0]+d[0]*.8,P[1]+d[1]*.8,P[2]+d[2]*.8];tube(g,[P,Q],.014,.006,3,bark,.1,.18,{cap:false})}tw.push([P,d])}}
     /* blossom sits along the limbs too, and hides their tips */if(lod)for(let q=0;q<4;q++)tw.push([limb[5+(q&1)],vnorm([(R()-.5)*2,R()*.8-.1,(R()-.5)*2])]);else for(let q=2;q<9;q++)tw.push([limb[Math.min(q,6)],vnorm([(R()-.5)*2,R()*.9,(R()-.5)*2])])}
-  g.surf=0;const v0=g.nv;for(const[p,d]of tw)for(let k=0;k<(lod?2:4);k++){const a=(k-1)*(lod?1.05:.85)+(R()-.5)*.7,c=Math.cos(a),s=Math.sin(a);sprayOn(g,R,p,[d[0]*c-d[2]*s,d[1]*.55+(R()-.5)*.7+.06,d[2]*c+d[0]*s],(lod?1.75:1.02)+R()*.45,S,cy,la,lb,9)}
+  if(!lod)g.rec=[];g.surf=0;const v0=g.nv;for(const[p,d]of tw)for(let k=0;k<(lod?2:4);k++){const a=(k-1)*(lod?1.05:.85)+(R()-.5)*.7,c=Math.cos(a),s=Math.sin(a);sprayOn(g,R,p,[d[0]*c-d[2]*s,d[1]*.55+(R()-.5)*.7+.06,d[2]*c+d[0]*s],(lod?1.75:1.02)+R()*.45,S,cy,la,lb,lod?9:9.4)}
   g.puff(v0,0,cy-S.ch*.7,0,.84);return g}
-/* fallen petals, lying where they landed */
-function mkPetals(seed){const g=new Geo(),R=mulberry(seed);for(let k=0;k<70;k++){const a=R()*TAU,d=Math.pow(R(),.6)*1.25,x=Math.cos(a)*d,z=Math.sin(a)*d,s=.018+R()*.014,t=R()*TAU,u=Math.cos(t)*s,w=Math.sin(t)*s,y=.008+R()*.012,c=cmul(C(R()<.5?0xffe3ea:0xf7bfcd),1.15),q=[[-u*1.3,-w*1.3],[w*.8,-u*.8],[u*1.2,w*1.2],[-w*.8,u*.8]].map(([a,b],i)=>g.v(x+a,y+(i===2?.006*R():0),z+b,c,0,0,0,3));g.quad(q[0],q[3],q[2],q[1])}g.norm();return g}
+/* ---- one real petal: cupped along its middle, its sides raised, notched at the tip. Laid from point o along x, with z across and y up (three unit vectors) ---- */
+function petal3(g,o,x,y,z,L,cup,curl,tone,sw,flat){const W=L*.47,v=(a,b,c,u,w)=>g.v(o[0]+x[0]*a+y[0]*b+z[0]*c,o[1]+x[1]*a+y[1]*b+z[1]*c,o[2]+x[2]*a+y[2]*b+z[2]*c,tone,sw,u,w,3.7);
+  if(flat){const a=v(0,0,-W,0,-1),c=v(0,0,W,0,1),d=v(L,cup*1.2+curl,-W,1,-1),f=v(L,cup*.4+curl,W,1,1);g.quad(a,c,f,d);return}
+  const
+  a=v(0,cup*.4,-W,0,-1),b=v(0,0,0,0,0),c=v(0,cup*.4,W,0,1),d=v(L,cup+curl,-W,1,-1),e=v(L,curl,0,1,0),f=v(L,cup+curl,W,1,1);g.quad(a,b,e,d);g.quad(b,c,f,e)}
+const frameOn=(n,t)=>{const y=vnorm(n);let x=[Math.cos(t),0,Math.sin(t)];const d=x[0]*y[0]+x[1]*y[1]+x[2]*y[2];x=[x[0]-y[0]*d,x[1]-y[1]*d,x[2]-y[2]*d];if(Math.hypot(...x)<.1)x=[y[1],-y[0],0];x=vnorm(x);return[x,y,[x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]]]};
+/* an open blossom: five cupped petals; the outline, the deep pink heart and the gold of the stamens are drawn by the shader */
+function blossom3(g,R,p,n,r,sw,flat){const[x,y,z]=frameOn(n,R()*TAU),t=.84+R()*.2,tone=[t,t*(.74+.26*R()),t*(.84+.16*R())],op=.2+R()*.55;
+  for(let k=0;k<5;k++){const a=k*1.2566+(R()-.5)*.14,c=Math.cos(a),s=Math.sin(a),h=[x[0]*c+z[0]*s,x[1]*c+z[1]*s,x[2]*c+z[2]*s],ou=vnorm([h[0]+y[0]*op,h[1]+y[1]*op,h[2]+y[2]*op]),up=vnorm([y[0]-h[0]*op,y[1]-h[1]*op,y[2]-h[2]*op]),si=[ou[1]*up[2]-ou[2]*up[1],ou[2]*up[0]-ou[0]*up[2],ou[0]*up[1]-ou[1]*up[0]];petal3(g,p,ou,up,si,r,r*.2,r*(R()*.16-.04),tone,sw,flat)}}
+/* the blossoms of one whole tree: pompoms of six or seven flowers facing every way, hanging from the same twigs as the painted ones; drawn only on the trees right beside you */
+function mkBlooms(seed,cards){const g=new Geo(),R=mulberry(seed),S=SAKS,cy=S.H-S.ch*.95;let n=0;for(let t=0;t<9000&&n<6400;t++){const K=cards[Math.floor(R()*cards.length)];/* most where they can be seen from the ground */if(K.p[1]>cy+.4&&R()<.62)continue;const u=.2+R()*.8,w=(R()-.5)*1.3,c=[0,1,2].map(i=>K.p[i]+K.v[i]*K.L*u+K.a[i]*K.w*w-(i===1?K.dr*K.L*u*u+.12*K.w*Math.abs(w)+.02:0)),m=6+Math.floor(R()*4),h=R()*TAU,rb=.042+R()*.02;
+    for(let k=0;k<m;k++,n++){const e=1-2*(k+.5)/m,q=Math.sqrt(1-e*e),a=h+k*2.4,d=[Math.cos(a)*q+(R()-.5)*.4,-e*.95+(R()-.5)*.4,Math.sin(a)*q+(R()-.5)*.4];blossom3(g,R,[c[0]+d[0]*rb,c[1]+d[1]*rb,c[2]+d[2]*rb],d,.038+R()*.012,K.sw,t%7>0)}}
+  g.norm();return g}
+/* fallen petals: curled where they landed, some on their backs, here and there a whole blossom */
+function mkPetals(seed){const g=new Geo(),R=mulberry(seed);for(let k=0;k<46;k++){const a=R()*TAU,d=Math.pow(R(),.6)*1.25,p=[Math.cos(a)*d,.008,Math.sin(a)*d],L=.036+R()*.02;if(k<3){p[1]=.014;blossom3(g,R,p,[(R()-.5)*.5,1,(R()-.5)*.5],.04,0);continue}
+    const back=R()<.35,[x,y,z]=frameOn([(R()-.5)*.5,1,(R()-.5)*.5],R()*TAU),q=back?-1:1,t=.9+R()*.12;if(back)p[1]+=L*.3;petal3(g,p,x,[y[0]*q,y[1]*q,y[2]*q],z,L,L*(.16+R()*.22),L*(R()*.35),[t,t*(.84+.16*R()),t*.95],0)}
+  g.norm();for(let i=1;i<g.N.length;i+=3)if(g.N[i]<0){g.N[i-1]*=-1;g.N[i]*=-1;g.N[i+1]*=-1}return g}
+function mkPetalFly(){const g=new Geo();petal3(g,[-.027,0,0],[1,0,0],[0,1,0],[0,0,1],.054,.014,.01,[1,.94,.97],0);g.norm();return g}
 /* ---- wild flowers with real petals: lupins, cosmos, daisies, buttercups, bellflowers, poppies ---- */
 const FLK=[[0x5a6ee0,'spike',0x8f9cf4],[0xe87ab4,'open',0xf2c440],[0xfaf7ef,'daisy',0xf0b428],[0xf6c828,'cup',0xc88a14],[0x8a58d4,'spike',0xb892ee],[0xc22614,'cup',0x2a1a18]];
 function mkWild(seed,k){const g=new Geo(),R=mulberry(seed*31+7),[cx,ty,c2]=FLK[k],col=C(cx),eye=C(c2),lf=C(0x3a7030);
@@ -2427,13 +2449,21 @@ function mkStep(){const g=new Geo();g.surf=SF.rock;const c=C(0x8f8b80),f=i=>a=>(
 const sakPath=(x,z)=>{const A=SAK.av;if(!A.length||Math.hypot(x-A[7][0],z-A[7][1])>75)return false;for(let i=0;i<A.length-1;i++){const[ax,az]=A[i],bx=A[i+1][0]-ax,bz=A[i+1][1]-az,t=clamp(((x-ax)*bx+(z-az)*bz)/(bx*bx+bz*bz),0,1);if((x-ax-bx*t)**2+(z-az-bz*t)**2<1.1)return true}return false};
 const bloomy=g=>{for(let i=2;i<g.U.length;i+=3)if(g.U[i]===3&&g.C[(i-2)/3*4]>g.C[(i-2)/3*4+1]*.6&&!(g.C[(i-2)/3*4+1]>g.C[(i-2)/3*4]*1.3&&g.C[(i-2)/3*4+1]>g.C[(i-2)/3*4+2]*1.3))g.U[i]=3.3;return g};
 function sakuraMeshes(){const near=g=>{const m=reg(g,{shade:.2});m.geo=g;return m};
-  for(const s of[61,62])NEARV.push(near(mkSakura(s,1)));for(const s of[71,72])FULLV.push(near(mkSakura(s,0)));MESH.leafMid.push(reg(mkSakura(81,2),{shade:0,cast:0}));MESH.leafFar.push(reg(mkSakura(82,3),{shade:0,cast:0,wind:0}));
+  for(const s of[61,62])NEARV.push(near(mkSakura(s,1)));MESH.blooms=[];for(const s of[71,72]){const t=mkSakura(s,0);FULLV.push(near(t));MESH.blooms.push(reg(bloomy(mkBlooms(s+5,t.rec)),{shade:.2,cast:0}));t.rec=null}MESH.petal=reg(bloomy(mkPetalFly()),{shade:0,cast:0,wind:0});MESH.leafMid.push(reg(mkSakura(81,2),{shade:0,cast:0}));MESH.leafFar.push(reg(mkSakura(82,3),{shade:0,cast:0,wind:0}));
   MESH.petals=[1,2,3].map(s=>reg(bloomy(mkPetals(s)),{fade:[30,44],shade:.3,cast:0,wind:0}));MESH.flower=FLK.map((_,k)=>reg(bloomy(mkWild(k+1,k)),{fade:[60,75],shade:.5,cast:0,wind:.7}));
   MESH.flowerF=FLK.map((_,k)=>reg(bloomy(mkWildFar(k+1,k)),{fade:[60,75],shade:.5,cast:0,wind:.7}));MESH.step=reg(mkStep(),{wind:0,cast:0});for(const[x,z,r,s]of SAK.step){const[gx,gz]=gradAt(x,z,.5);MESH.step.push(shearM(T(x,groundH(x,z),z,r,0,0,s),gx,gz),1,1,1,0)}MESH.lantern=reg(mkLantern(),{wind:0});MESH.glow=reg(mkGlow(),{wind:0,cast:0,shade:0});MESH.wing=reg(bloomy(mkWing()),{wind:0,cast:0,shade:0,fade:[38,46]});for(const l of SAK.lan)MESH.lantern.push(T(l.x,l.y,l.z,l.r,0,0,1.05))}
+/* petals in the air: each one rocks from side to side and tumbles as it sinks, then settles, rests a while and is gone */
+function petalsTick(dt,wx,wz){const L=SAK.pet,M=MESH.petal;M.clear();for(let i=L.length-1;i>=0;i--){const p=L[i];p.t+=dt;
+    if(!p.d){const s=Math.sin(p.t*2.6+p.ph),c=Math.cos(p.t*2.6+p.ph);p.x+=(wx*.55+c*.75*Math.cos(p.a))*dt;p.z+=(wz*.55+c*.75*Math.sin(p.a))*dt;p.y-=p.v*(1-.55*s*s*Math.sign(s)*.5)*dt;p.a+=p.wa*dt;p.b+=p.wb*dt;p.c+=p.wc*dt*.6;if(p.y<=p.f||p.t>18){const g=groundH(p.x,p.z),f=freshAt(p.x,p.z);p.f=Math.max(g,f>-1e8?f:-1e9)+.012;if(p.y<=p.f||p.t>18){p.y=p.f;p.d=.001;p.b=(Math.random()-.5)*.5;p.c=(Math.random()-.5)*.5}}}
+    else{p.d+=dt;if(p.d>7){L.splice(i,1);continue}}
+    const k=p.k*Math.min(1,p.t*4)*(p.d>6?7-p.d:1);M.push(T(p.x,p.y,p.z,p.a,p.b,p.c,k),1,p.col,p.col*1.02,0)}
+  /* the trees within arm's reach carry their blossoms in full */
+  for(const m of MESH.blooms)m.clear();if(QUAL>0){const N=[];for(const i of SAK.near){const d=(TREES.x[i]-CAM.x)**2+(TREES.z[i]-CAM.z)**2;if(d<150&&TREES.alive[i]===1&&!CHOP.shake.has(i))N.push([d,i])}N.sort((a,b)=>a[0]-b[0]);for(const[,i]of N.slice(0,QUAL>1?3:2)){const q=hash2(i,9),j=hash2(i,7),a=.94+.1*j;MESH.blooms[i&1].push(treeM(i),a*1.03,a*(.84+.16*q),a*(.9+.1*q),j)}}}
 /* every frame: petals let go and drift, butterflies visit flowers by day, fireflies come out at dusk, the lanterns are lit at night */
 function beautyTick(dt){const px=CAM.x,pz=CAM.z,wx=ENV.wind[0],wz=ENV.wind[1],rain=WX.k>.3,L=SAK.near;
-  if(L.length&&PART.list.length<PMAX*.7&&!(P.uw)){const n=dt*Math.min(20,5+L.length*2.5)*(1+1.5*clamp(WX.k,0,1));let c=Math.floor(n)+(Math.random()<n%1?1:0);while(c-->0){const i=L[Math.floor(Math.random()*L.length)];if(TREES.alive[i]!==1)continue;const s=TREES.s[i],a=Math.random()*TAU,d=Math.sqrt(Math.random())*4.8*s,x=TREES.x[i]+Math.cos(a)*d,z=TREES.z[i]+Math.sin(a)*d,f=freshAt(x,z),g=Math.max(groundH(x,z),f>-1e8?f:-1e9),q=Math.random();
-      spawn({x,y:TREES.y[i]+s*(2.6+Math.random()*3.4),z,vx:wx*.5+(Math.random()-.5)*.5,vy:-.25,vz:wz*.5+(Math.random()-.5)*.5,size:.026+Math.random()*.014,life:9+Math.random()*3,r:1,g:.74+.16*q,b:.81+.12*q,a:1,grav:.62,drag:1.05,spin:2+Math.random()*3,lit:1,floor:g+.02})}}
+  if(L.length&&!P.uw){const n=dt*Math.min(20,5+L.length*2.5)*(1+1.5*clamp(WX.k,0,1));let c=Math.floor(n)+(Math.random()<n%1?1:0);while(c-->0){const i=L[Math.floor(Math.random()*L.length)];if(TREES.alive[i]!==1)continue;const s=TREES.s[i],a=Math.random()*TAU,d=Math.sqrt(Math.random())*4.8*s,x=TREES.x[i]+Math.cos(a)*d,z=TREES.z[i]+Math.sin(a)*d,f=freshAt(x,z),g=Math.max(groundH(x,z),f>-1e8?f:-1e9),q=Math.random();
+      if(SAK.pet.length<(QUAL>0?130:60))SAK.pet.push({x,y:TREES.y[i]+s*(2.6+Math.random()*3.4),z,f:g+.02,t:0,d:0,a:Math.random()*TAU,b:Math.random()*TAU,c:Math.random()*TAU,wa:(Math.random()-.5)*4,wb:2+Math.random()*3.5,wc:(Math.random()-.5)*5,k:.85+Math.random()*.5,v:.42+Math.random()*.3,ph:Math.random()*9,col:.86+.14*q})}}
+  petalsTick(dt,wx,wz);
   const day=ENV.day>.55&&!rain&&!PLANE.air&&!P.uw,F=SAK.fly,M=MESH.wing;M.clear();
   if(day&&F.length<9&&Math.random()<dt*2){const a=Math.random()*TAU,d=6+Math.random()*16,x=px+Math.sin(a)*d,z=pz+Math.cos(a)*d;if(groundH(x,z)>2&&bioAt(x,z,0)>.4&&freshAt(x,z)<-1e8&&meadowK(x,z)[0]>.02)F.push({x,z,y:groundH(x,z)+.8,a:Math.random()*TAU,t:Math.random()*9,c:BFC[Math.floor(Math.random()*BFC.length)],s:.8+Math.random()*.6,w:.6+Math.random()*.6})}
   for(let i=F.length-1;i>=0;i--){const b=F[i];b.t+=dt;if(!day||(b.x-px)**2+(b.z-pz)**2>34*34){F.splice(i,1);continue}b.a+=(Math.sin(b.t*1.7*b.w)*1.8+Math.sin(b.t*4.1)*1.3)*dt;const v=.75+.4*Math.sin(b.t*2.3);b.x+=Math.sin(b.a)*v*dt;b.z+=Math.cos(b.a)*v*dt;const g=groundH(b.x,b.z)+.62+.4*Math.sin(b.t*.9*b.w)+.1*Math.sin(b.t*7);b.y+=(g-b.y)*Math.min(1,3*dt);
@@ -2881,7 +2911,7 @@ function playerTick(dt){const I=INPUT,fr=aimFriction()*(1-.45*AIM.k);AIM.k+=((ai
   [nx,nz]=collide(nx,nz,.34,true);nx=clamp(nx,-HALF+70,HALF-70);nz=clamp(nz,-HALF+70,HALF-70);P.x=nx;P.z=nz;intCollide(.3);
   const g=standH(P.x,P.z,P.y);if(!P.swim){P.y+=P.vy*dt;if(P.y<=g||(P.ground&&P.vy<=0&&P.y-g<.35)){if(P.vy<-9.5)hurtPlayer((-P.vy-9.5)*7,'You fell');P.y=g;P.vy=0;P.ground=true}else P.ground=false}else P.y+=P.vy*dt;
   P.speed=Math.hypot(P.vx,P.vz);P.run=run;/* legs follow the ground really covered: nobody sprints on the spot against a wall */P.mvs=dt>0?Math.min(P.speed,Math.hypot(P.x-ox,P.z-oz)/dt):0;
-  const aiming=P.fp||P.draw>0||P.swing>=0||SHV.t>=0||P.tool===3||AIM.k>.3||P.glide,ty=aiming||P.speed<.4?(aiming?P.cy:P.yaw):Math.atan2(P.vx,P.vz);let dy=ty-P.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));P.yaw+=dy*Math.min(1,(aiming?18:9)*dt);
+  const aiming=P.fp||P.draw>0||P.swing>=0||SHV.t>=0||P.tool===3||AIM.k>.3||P.glide,ty=aiming||P.speed<.4?(aiming?P.cy:P.yaw):Math.atan2(P.vx,P.vz);let dy=ty-P.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));P.aimK=aiming;P.yaw+=dy*Math.min(1,(aiming?18:13)*dt);
   {const back=P.gs&&P.gs.b<0?-1:1;P.ph+=P.slide>0?0:P.swim?P.speed*dt*2.2:P.mvs*dt*strideW(P.mvs,P)*back}
   /* footsteps: prints in soft ground, puffs of sand, rings in the shallows */
   if(P.ground&&!P.swim&&P.speed>.5&&!(P.slide>0)){/* a step is heard, and a print left, exactly when and where a foot comes down */const hf=Math.floor(P.ph/Math.PI);if(hf!==P.stepH){P.stepH=hf;P.stepS=hf%2?1:-1;const fw=.27*Math.min(1,P.speed),vx=P.vx/P.speed,vz=P.vz/P.speed,fx=P.x-Math.cos(P.yaw)*.06*P.stepS+vx*fw,fz=P.z+Math.sin(P.yaw)*.06*P.stepS+vz*fw,h=groundH(fx,fz),wd=wLevel(fx,fz,h)-h;
@@ -3267,7 +3297,7 @@ function playerDraw(){for(const k in HUMAN){HUMAN[k].clear();HUMAN_F[k].clear()}
       if(SHV.t>=.36&&SHV.t<.7&&SHV.load>0)MESH.clodV[SHV.sandy].push(TP(m,0,1.16,.05,0,0,0,.75+Math.min(.5,SHV.load*9)));
       MESH.armV.push(TP(cam,-.25+q[0]*.6,-.5+q[1]*.8,.22+q[2]*.6,0,-1.05,-.15,1.15))}
     return}
-  const gq=gaitState(P,P.ground&&!P.swim&&!P.glide&&!P.dead&&!(P.slide>0)?(P.mvs===undefined?P.speed:P.mvs):0,P.speed>.5?Math.atan2(Math.sin(Math.atan2(P.vx,P.vz)-P.yaw),Math.cos(Math.atan2(P.vx,P.vz)-P.yaw)):0,true),gt=gait(P.ph,P,gq,FEM),s=Math.sin(P.ph),dead=P.dead?Math.min(1,P.dead*1.4):0;
+  const gq=gaitState(P,P.ground&&!P.swim&&!P.glide&&!P.dead&&!(P.slide>0)?(P.mvs===undefined?P.speed:P.mvs):0,P.speed>.5?Math.atan2(Math.sin(Math.atan2(P.vx,P.vz)-P.yaw),Math.cos(Math.atan2(P.vx,P.vz)-P.yaw)):0,true,!P.aimK),gt=gait(P.ph,P,gq,FEM),s=Math.sin(P.ph),dead=P.dead?Math.min(1,P.dead*1.4):0;
   P.airK=(P.airK||0)+((P.ground||P.swim||P.glide?0:1)-(P.airK||0))*.25;const aK=P.airK;
   const root=T(P.x,P.y,P.z,P.yaw,0,0);let body;
   const cK=(P.crK||0)*(P.tool===5&&SHV.t>=0?0:1),sK=P.slK||0;
@@ -3300,7 +3330,7 @@ function playerDraw(){for(const k in HUMAN){HUMAN[k].clear();HUMAN_F[k].clear()}
   if(P.tool===1&&!P.glide)MESH.axe.push(TP(fr,0,-.34,0,0,1.5,0));else MESH.axe.push(TP(hip,-.2,.02,-.06,0,3.3,.1));
   if(shv){const m=shv.M;MESH.shovel.push(m);
     if(SHV.t>=.36&&SHV.t<.7&&SHV.load>0)MESH.clod[SHV.sandy].push(TP(m,0,1.16,.05,0,0,0,.75+Math.min(.5,SHV.load*9)))}
-  else MESH.shovel.push(TP(spine,.12,.05,-.17,0,.12,2.75))}
+  else /* slung high and close, so it does not swing out behind like a tail */MESH.shovel.push(TP(spine,.1,.3,-.16,0,.04,2.86))}
 const still3=()=>P.dead||P.glide||P.swim;
 /* a point given in the world, seen from inside a bone's frame (the rig has no scaling) */
 function toLocal(m,p){const x=p[0]-m[12],y=p[1]-m[13],z=p[2]-m[14];return[m[0]*x+m[1]*y+m[2]*z,m[4]*x+m[5]*y+m[6]*z,m[8]*x+m[9]*y+m[10]*z]}
@@ -3532,7 +3562,7 @@ function endingTick(dt){G.endT+=dt;const t=G.endT,pl=PLANE;pl.roll*=.97;pl.pit+=
    One cycle u (0..1) starts as the left heel lands; the right leg is half a cycle behind. Angles: + is backwards for a leg, + is toes-down for a foot. */
 const LEG_A=.42,LEG_B=.37,LEG_M=.788,ANK=.078;
 /* metres covered by one full cycle (two steps). People lengthen the stride far more than they quicken it. */
-function strideLen(v){const r=smooth(1.9,2.7,v);return lerp(Math.min(.5+.9*v,.93+.3*v),.85+.44*v,r)}
+function strideLen(v){const r=smooth(1.9,2.7,v);return lerp(Math.min(.5+.9*v,.93+.3*v),1+.33*v,r)}
 const gaitVar=o=>o.gv||(o.gv=(()=>{const h=k=>{const s=Math.sin(((o.id||0)+1)*(12.9898+k*7.31))*43758.5453;return s-Math.floor(s)},me=o===P;return{st:me?1:.95+.1*h(1),arm:me?1:.75+.5*h(2),tw:me?1:.8+.4*h(3),ln:me?0:(h(4)-.5)*.05,toe:me?.1:.04+.14*h(5)}})());
 /* how far the cycle moves on for every metre walked */
 const strideW=(v,o)=>{const s=(o.scale||1)*gaitVar(o).st;return TAU/(strideLen(v/s)*s)};
@@ -3551,9 +3581,9 @@ function footPath(u,v,r,D,zf,S,k,out){u-=Math.floor(u);if(u<D)return footDown(u/
   for(let c=1;c<4;c++){const ta=i?(q[c]-_gK[i-1][c])/(q[0]-_gK[i-1][0]):m0[c-1],tb=i<n-2?(_gK[i+2][c]-p[c])/(_gK[i+2][0]-p[0]):m1[c-1];out[c-1]=_gh(p[c],q[c],ta*h,tb*h,t)}return out}
 const GAIT={tl:0,tr:0,kl:0,kr:0,fl:0,fr:0,rl:0,rr:0,ly:0,px:0,drop:0,bz:0,pl:0,sl:0,hy:0,hr:0,sy:0,sr:0,roll:0,la:[0,0,0,0],ra:[0,0,0,0],A:0,r:0};
 /* what the body remembers between frames: how hard it is moving, which way relative to where it faces, how fast it turns, the slope underfoot */
-function gaitState(o,v,dir,detail){const q=o.gs||(o.gs={t:G.t,v:0,A:0,d:0,yaw:o.yaw,w:0,ac:0,sf:0,ss:0,b:1}),dt=clamp(G.t-q.t,0,.1),first=G.t-q.t>.6;q.t=G.t;if(dt<=0&&!first)return q;
+function gaitState(o,v,dir,detail,free){/* running freely, the legs go where the chest points; only someone holding an aim steps sideways or back */if(free)dir=0;const q=o.gs||(o.gs={t:G.t,v:0,A:0,d:0,yaw:o.yaw,w:0,ac:0,sf:0,ss:0,b:1}),dt=clamp(G.t-q.t,0,.1),first=G.t-q.t>.6;q.t=G.t;if(dt<=0&&!first)return q;
   const e=k=>first?1:1-Math.exp(-k*dt),v0=q.v;q.v+=(v-q.v)*e(9);q.A+=((v>.12?1:0)-q.A)*e(v>.12?9:6);if(!first&&dt>0)q.ac+=((q.v-v0)/dt-q.ac)*e(6);else q.ac=0;
-  const dy=Math.atan2(Math.sin(o.yaw-q.yaw),Math.cos(o.yaw-q.yaw));q.yaw=o.yaw;q.w+=((first||dt<=0?0:clamp(dy/dt,-5,5))-q.w)*e(7);
+  const dy=Math.atan2(Math.sin(o.yaw-q.yaw),Math.cos(o.yaw-q.yaw));q.yaw=o.yaw;q.w+=((first||dt<=0?0:clamp(dy/dt,-5,5))-q.w)*e(4);
   q.b=Math.abs(dir)>1.75?-1:1;const d=q.b<0?dir-Math.sign(dir)*Math.PI:dir;q.d+=(clamp(d,-1.6,1.6)-q.d)*e(9);
   if(detail){const s=Math.sin(o.yaw),c=Math.cos(o.yaw),H=groundH(o.x,o.z),on=Math.abs(o.y-H)<.12,R=.34;const a=on?clamp((groundH(o.x+s*R,o.z+c*R)-groundH(o.x-s*R,o.z-c*R))/(2*R),-.75,.75):0,b=on?clamp((groundH(o.x+c*.2,o.z-s*.2)-groundH(o.x-c*.2,o.z+s*.2))/.4,-.6,.6):0;q.sf+=(a-q.sf)*e(12);q.ss+=(b-q.ss)*e(12)}else q.sf=q.ss=0;return q}
 /* one leg: from the hip at height h, out to the ankle */
@@ -3563,12 +3593,12 @@ function gait(ph,o,q,fem){const g=GAIT,V=gaitVar(o),sc=(o.scale||1)*V.st,v=q.v/s
   const S0=lerp(.8,.82,r),D=Math.min(lerp(.62,.43,r),S0/L),S=D*L,zf=S*lerp(.41,.38,r),k=Math.min(1,S/.68);g.A=A;g.r=r;
   footPath(u,v,r,D,zf,S,k,_gL);footPath(u+.5,v,r,D,zf,S,k,_gR);
   /* pelvis: it shifts over the foot that carries the weight, dips on the free side and swings forward with the leading leg */
-  const mid=C(TAU*(u-D/2)),sway=lerp(.024,.012,r)*(fem?1.15:1),tip=lerp(.055,.06,r)*(fem?1.3:1),yw=lerp(.09,.13+.05*e,r)*k;
-  g.px=A*sway*mid;g.hr=A*tip*mid;g.hy=-A*yw*cs;g.sy=A*V.tw*(lerp(.08,.2+.1*e,r)*k)*cs+q.w*.035;g.sr=-g.hr*1.05;
-  const acc=clamp(q.ac*.018,-.11,.11);const bk=q.b<0?.15:1;g.pl=A*bk*(lerp(.015,.035+.008*v,r)+V.ln*.4)+acc*.5+q.sf*.07*A;g.sl=A*bk*(lerp(.03+.012*C(2*TAU*(u-.1)),.04+.011*v+.025*C(2*TAU*(u-D)),r)+V.ln*.6)+acc*.5+Math.max(0,q.sf)*.2*A;
-  g.roll=-clamp(q.v*q.w*.07,-.2,.2);g.ly=q.d*A;
+  const mid=C(TAU*(u-D/2)),sway=lerp(.013,.006,r)*(fem?1.15:1),tip=lerp(.032,.026,r)*(fem?1.3:1),yw=lerp(.065,.075+.02*e,r)*k;
+  g.px=A*sway*mid;g.hr=A*tip*mid;g.hy=-A*yw*cs;g.sy=A*V.tw*(lerp(.065,.1+.035*e,r)*k)*cs+q.w*.008;g.sr=-g.hr*1.05;
+  const acc=clamp(q.ac*.006,-.045,.045);const bk=q.b<0?.15:1;g.pl=A*bk*(lerp(.015,.035+.008*v,r)+V.ln*.4)+acc*.5+q.sf*.07*A;g.sl=A*bk*(lerp(.03+.006*C(2*TAU*(u-.1)),.04+.011*v+.01*C(2*TAU*(u-D)),r)+V.ln*.6)+acc*.5+Math.max(0,q.sf)*.2*A;
+  /* a slight lean into a turn, no more */g.roll=-clamp(q.v*q.w*.012,-.055,.055);g.ly=q.d*A;
   /* height: a walker rides highest over the standing leg, a runner lowest; both are held to what the legs can reach */
-  const want=lerp(.866,lerp(.858,.838-.012*e-.034*C(2*TAU*(u-D/2)),r),A),cd=C(g.ly),sd=Math.sin(g.ly),w=lerp(.085,lerp(.068,.04,r)*(fem?.85:1),A);
+  const want=lerp(.866,lerp(.858,.838-.006*e-.021*C(2*TAU*(u-D/2)),r),A),cd=C(g.ly),sd=Math.sin(g.ly),w=lerp(.085,lerp(.068,.055,r)*(fem?.85:1),A);
   let h=want;const F=[_gL,_gR],P0=[];
   for(let i=0;i<2;i++){const f=F[i],s=i?-1:1,uu=u+(i?.5:0),fu=uu-Math.floor(uu);f[0]*=A;f[1]=lerp(ANK,f[1],A);f[2]*=A;const gy=q.sf*(f[0]*cd)+q.ss*(f[0]*sd+s*w);f[1]+=gy;const fl=fu<D?1:0;f[2]-=Math.atan(q.sf*cd+q.ss*sd)*lerp(1,fl?1:.5,A);
     const sw=fu<D?0:(fu-D)/(1-D),free=A*.35*smooth(0,.14,sw)*(1-smooth(.84,1,sw)),hz=-s*.09*Math.sin(g.hy),hx=s*.09+g.px-s*w,dh=s*.09*Math.sin(g.hr),dz=f[0]-hz,m=f[1]-dh+Math.sqrt(Math.max(.05,LEG_M*LEG_M-dz*dz-hx*hx))+free;P0.push([hz,hx,dh]);
@@ -3577,7 +3607,7 @@ function gait(ph,o,q,fem){const g=GAIT,V=gaitVar(o),sc=(o.scale||1)*V.st,v=q.v/s
   g.drop=.86*C(g.pl)-h;g.bz=-.86*Math.sin(g.pl)*.75;
   /* arms: they hang and swing from the shoulder in a walk, and drive from a bent elbow in a run, always against the legs and a little late */
   const am=V.arm*A*lerp(Math.min(.36,.08+.18*v),.5+.34*e,r);
-  for(let i=0;i<2;i++){const s=i?-1:1,c=s*C(TAU*(u-.035)),c2=s*C(TAU*(u-.085)),a=i?g.ra:g.la;a[0]=.03+A*lerp(-.06,.16,r)+am*c-g.sl*.3;a[1]=-.2-A*lerp(.08+.16*V.arm*(.5-.5*c2)*Math.min(1,v),1.28+.1*e-.32*c2,r);a[2]=s*(.07+A*lerp(0,.05+.03*c,r));a[3]=-s*(.06+A*lerp(.1,.42-.12*c,r))}
+  for(let i=0;i<2;i++){const s=i?-1:1,c=s*C(TAU*(u-.035)),c2=s*C(TAU*(u-.085)),a=i?g.ra:g.la;a[0]=.03+A*lerp(-.06,.16,r)+am*c-g.sl*.3;a[1]=-.2-A*lerp(.08+.16*V.arm*(.5-.5*c2)*Math.min(1,v),1.28+.1*e-.32*c2,r);a[2]=s*(.07+A*lerp(0,.05+.03*c,r));a[3]=-s*(.06+A*lerp(.1,.24-.06*c,r))}
   return g}
 
 /* ================= SETTLERS =================
@@ -5254,7 +5284,7 @@ let autoSave=45;
     t0=performance.now();buildMeshes();stacksPlace();cityPlace();lt('meshes',t0);t0=performance.now();spawnAnimals();lt('animals',t0);t0=performance.now();setQual(QUAL);lt('qual',t0);lt('total',tA);$('loadB').style.width='100%';await tick()}
   catch(e){console.error(e);$('load').hidden=true;const f=$('fail');f.hidden=false;f.textContent='Azxis could not start its graphics on this device ('+(e&&e.message||e)+').';return}
   worldReady=true;G.state='title';patchUpdate(SITES.plane.x,SITES.plane.z,true);$('load').hidden=true;requestAnimationFrame(frame);
-  if(TEST){window.DBG={TK,BM,treeFell,surfDraw:(g,k)=>{g.fillStyle='#46689a';SURF[k](g,512,mulberry(1000+19*77))},SAK,meadowK,stance:v=>{const r=smooth(1.9,2.7,v);return Math.min(lerp(.62,.43,r),lerp(.8,.82,r)/strideLen(v))},feet:()=>[HUMAN.foot,HUMAN_LO.foot,HUMAN_F.foot,HUMAN_FLO.foot],playerDraw,npcDraw,NAV,MM,MAPV,hudFrame,miniTile,mapDraw,terrainPaint,hurtPlayer,openPanel,closePanel,HUDL,hudEdit,hudApply,hudReset,crouchPress,fpSet,STICK,LOOK,OPT,reefBuild,reefAt,reefTop,SURF_LOADED:()=>SURF_LOADED,sennaDevoted,sennaSwim,CTRL,takeControl,releaseControl,mkRock,wDepth,sennaLove,reviveSettler,FALLEN,fallenKeep,REVIVE,pedsSave,pedsInit,pedsSaved:()=>PEDS_SAVED,FALLEN,fallenKeep,REVIVE,npcAsk,npcBrief,startSwim,swimSpot,SWIMM:()=>SWIMM,REL,startHunt,startChop,npcAct,npcTags,wildTick,campRomance,persona,PEDS,NPCS,offlineAsk,fondOf,setFond,surf:()=>SURF_LOADED,setQual,bench(n,q){if(q!==undefined)setQual(q);DPR=1;DYNR.k=1;applyDpr=()=>{};PROF.on=false;for(const m of DYN.values())m.clear();sceneUpdate(P.x,P.z);patchUpdate(P.x,P.z);cameraTick(.016);playerDraw();npcDraw();buildDraw();animalsDraw();sitesDraw();renderFrame();sync();PROF.on=true;PROF.t={};const t0=performance.now();for(let i=0;i<n;i++)renderFrame();sync();const ms=(performance.now()-t0)/n;PROF.on=false;
+  if(TEST){window.DBG={TK,BM,BL:()=>MESH.blooms.concat(MESH.petals,MESH.petal),treeFell,surfDraw:(g,k)=>{g.fillStyle='#46689a';SURF[k](g,512,mulberry(1000+19*77))},SAK,meadowK,stance:v=>{const r=smooth(1.9,2.7,v);return Math.min(lerp(.62,.43,r),lerp(.8,.82,r)/strideLen(v))},feet:()=>[HUMAN.foot,HUMAN_LO.foot,HUMAN_F.foot,HUMAN_FLO.foot],playerDraw,npcDraw,NAV,MM,MAPV,hudFrame,miniTile,mapDraw,terrainPaint,hurtPlayer,openPanel,closePanel,HUDL,hudEdit,hudApply,hudReset,crouchPress,fpSet,STICK,LOOK,OPT,reefBuild,reefAt,reefTop,SURF_LOADED:()=>SURF_LOADED,sennaDevoted,sennaSwim,CTRL,takeControl,releaseControl,mkRock,wDepth,sennaLove,reviveSettler,FALLEN,fallenKeep,REVIVE,pedsSave,pedsInit,pedsSaved:()=>PEDS_SAVED,FALLEN,fallenKeep,REVIVE,npcAsk,npcBrief,startSwim,swimSpot,SWIMM:()=>SWIMM,REL,startHunt,startChop,npcAct,npcTags,wildTick,campRomance,persona,PEDS,NPCS,offlineAsk,fondOf,setFond,surf:()=>SURF_LOADED,setQual,bench(n,q){if(q!==undefined)setQual(q);DPR=1;DYNR.k=1;applyDpr=()=>{};PROF.on=false;for(const m of DYN.values())m.clear();sceneUpdate(P.x,P.z);patchUpdate(P.x,P.z);cameraTick(.016);playerDraw();npcDraw();buildDraw();animalsDraw();sitesDraw();renderFrame();sync();PROF.on=true;PROF.t={};const t0=performance.now();for(let i=0;i<n;i++)renderFrame();sync();const ms=(performance.now()-t0)/n;PROF.on=false;
     let tris=0,cast=0,inst=0;const top=[];for(const m of OBJ){if(!m.n||m.vm)continue;const t=m.n*m.count/3;tris+=t;inst+=m.n;if(m.cast)cast+=t;top.push([Math.round(t),m.n,m.count/3])}top.sort((a,b)=>b[0]-a[0]);const o={ms:Math.round(ms),tris:Math.round(tris),castTris:Math.round(cast),inst,w:VIEWPORT.w,h:VIEWPORT.h,q:QUAL,top:top.slice(0,6)};for(const k in PROF.t)o[k]=Math.round(PROF.t[k]/n);return o},step(n,dt){for(let i=0;i<n;i++){for(const m of DYN.values())m.clear();playStep(dt||1/60)}},LAKES,RIV,HYD,POST,CAN,canInit,groundN,digTick,treeCells,INT,intUse,enterBuilding,leaveBuilding,cityHit,personAt,hurtPerson,peopleNear,FARM,cropTick,cropUse,cropOf,REEF,noise,seaTick,reefBuild,fishArrow,fishUse,schoolSpawn,splash,CHOP,treeChop,axeHit,fallTick,FALL,closeMesh,trunkProf,M3,MUS,musStep,DIG,DG,SHV,shovelStart,shovelTick,shovelTarget,digBite,digDrop,digDepth,digTile,digOff,holeAt,digWhy,groundH0,digSave,digLoad,collectSave,applySave,patchUpdate,PATCH,setTool,nearestUse,useThing,CROWD_M:()=>CROWD_M,HUMAN_X:()=>HUMAN_X,FALLS,PART,fallsTick,detail,hBase,penZ,PN0,PN1,LKID,hmI,freshAt,waterLevelAt,riverAt,RIP,ripAdd,FRW,MCX,MCZ,MA,MB,HM,BN,BS,nearestUse,useThing,collectSave,applySave,hurtPlayer,npcRestore,npcAdd,RESTORE,TK,CITY,PEDS,pedsTick,cityHit,cityTop,inCity,npcBrief,npcAsk,campPlan,OPT,buildsChanged,mkStack,mkArch,mkHuman,NPCS,STORE,CAMPS,ROLE,npcSpawn,npcTick,npcDraw,npcEvent,npcSched,campOf,campRefresh,navPath,navBlocked,MOVE,moveAim,moveAct,standH,PIECE,openPanel,closePanel,ROCKS,npcSave,npcLoad,gait,ARROWS,STONES,COCOS,FALL,G,P,CAM,ENV,INV,Q,AN,TREES,SITES,VOLC,LAVA,BUILDS,INPUT,groundH,begin,erupt,make,PLANE,BUILD,PIECES,AIM,SCN,sceneUpdate,WX,ISLE,linAt,bioAt,VX,VZ,LAKEH,weatherTick,planeBoard,planeExit,planeReset,buildAim,buildPlace,setTool,MESH,HUMAN,seaLevelAt,frame1(dt){last=performance.now()-(dt||16);},lavaPaint,hBase,TK,sceneUpdate,SCN};const i=$('intro');if(i)i.remove();if(!TEST.portal){begin()}window.READY=true;if(!TEST.portal)return}
   /* after the Thinkable logo: the login portal, then the island */
   const wait=()=>{if($('intro')){setTimeout(wait,250);return}if(!TK.shown){TK.shown=true;TK.open('home',false)}};setTimeout(wait,300)})();
