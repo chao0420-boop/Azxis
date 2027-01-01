@@ -1,6 +1,6 @@
 /* Azxis offline: everything the game needs is kept on the device. It always starts from what is kept, so it opens at once with or
    without a connection; when online it quietly fetches newer copies for next time. A new version gets a new cache name. */
-const CACHE='azxis-7d771c7594';
+const CACHE='azxis-23c48fff35';
 const FILES=["./", "index.html", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "surf/bark.png", "surf/wood.png", "surf/fur.png", "surf/metal.png", "surf/sand.png", "surf/ground.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('azxis-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
