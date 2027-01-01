@@ -2024,32 +2024,34 @@ function mkHuman(lo,opt){const fem=!!(opt&&opt.fem),noBeard=fem||!!(opt&&opt.noB
   g=new Geo();loftLD(g,[[.04,.03,.03,0,0],[0,.082,.088,0,0],[-.1,.086,.094,0,.002],[-.25,.073,.079,0,0],[-.34,.063,.068,0,0],[-.4,.058,.063,0,-.002],[-.43,.057,.061,0,-.003],[-.46,.045,.047,0,0]],lo?12:20,[TROU,VESTC],{sub:lo?2:4,mat:[CL,LE],paint:v=>{const w=fold(v,5,22),kn=Math.sin(v.a)<-.3&&v.y<-.325&&v.y>-.452;
       if(kn){v.zone=1;radial(v,.005);v.shade=(.85+.25*w)*(v.y>-.34||v.y<-.44||Math.sin(v.a)>-.42?.6:1)}else{radial(v,.005*w+.004*Math.sin(v.y*55+v.a*2)*smooth(-.2,-.38,v.y));v.shade=.78+.28*w}}});M.thigh=fin(slim(g,.95));
   /* ---- shin and boot: trousers bloused into a turned-down cuff, two straps round the shaft, a stitched sole ---- */
-  const SH=[[.035,.044,.046,0,0],[0,.056,.06,0,-.004],[-.07,.058,.065,0,.008],[-.118,.061,.067,0,.008],[-.14,.051,.056,0,.008],[-.146,.059,.064,0,.008,1],[-.186,.058,.063,0,.008,1],[-.193,.05,.055,0,.007,2],[-.3,.044,.049,0,.006,2],[-.39,.041,.046,0,.004,2],[-.432,.045,.05,0,.004,2]];
+  const SH=[[.035,.044,.046,0,0],[0,.056,.06,0,-.004],[-.07,.058,.065,0,.008],[-.118,.061,.067,0,.008],[-.14,.051,.056,0,.008],[-.146,.059,.064,0,.008,1],[-.186,.058,.063,0,.008,1],[-.193,.05,.055,0,.007,2],[-.3,.044,.049,0,.006,2],[-.37,.041,.046,0,.005,2],[-.395,.037,.042,0,.004,2],[-.412,.02,.024,0,.004,2]];
   g=new Geo();loftLD(g,SH,lo?10:18,[TROU,VESTC,BOOTC],{sub:lo?2:4,mat:[CL,LE,LE],paint:v=>{const w=fold(v,5,24);if(v.zone===0){radial(v,.005*w);v.shade=.78+.28*w}else if(v.zone===1)v.shade=(1.05+.25*w)*(v.y<-.18?.7:1);else{radial(v,.003*Math.sin(v.y*70)*smooth(-.36,-.42,v.y));v.shade=.8+.3*w}}});
   for(const y of[-.255,-.345]){const P=[],n=lo?10:18;for(let k=0;k<n;k++)P.push(onBody(SH,y+.006*Math.sin(k/n*TAU),k/n*TAU,.003));strap(g,P,.017,.004,cmul(STRAPC,1.2),LE,true)}
-  {const f=new Geo();loftLD(f,[[-.088,.03,.033,0,.037],[-.062,.045,.045,0,.047],[.02,.05,.051,0,.055],[.09,.055,.041,0,.045],[.16,.054,.032,0,.036],[.212,.044,.026,0,.03],[.238,.02,.014,0,.02]],lo?10:18,[BOOTC,SOLE],{sub:lo?2:3,e:2.8,mat:[LE,LE],paint:v=>{if(v.z<.019){v.zone=1;v.x*=1.05;if(v.y<-.01)v.z=Math.min(v.z,.012)}else v.shade=(.8+.3*noise(v.a*4,v.y*30))*(v.z<.026?.6:1)*(v.y>.13?1.12:1)}});g.add(f,T(0,-.452,.004,0,-Math.PI/2,0))}M.shin=fin(slim(g,.93));
+  {const f=new Geo();loftLD(f,[[-.088,.03,.033,0,.037],[-.062,.045,.045,0,.047],[.02,.05,.051,0,.055],[.09,.055,.041,0,.045],[.16,.054,.032,0,.036],[.212,.044,.026,0,.03],[.238,.02,.014,0,.02]],lo?10:18,[BOOTC,SOLE],{sub:lo?2:3,e:2.8,mat:[LE,LE],paint:v=>{if(v.z<.019){v.zone=1;v.x*=1.05;if(v.y<-.01)v.z=Math.min(v.z,.012)}else v.shade=(.8+.3*noise(v.a*4,v.y*30))*(v.z<.026?.6:1)*(v.y>.13?1.12:1)}});M.shin=fin(slim(g,.93));g=new Geo();g.add(f,T(0,-.082,.004,0,-Math.PI/2,0));g.surf=LE;g.lump(0,.004,.002,.0455,.05,.051,lo?1:2,0,1,5,cmul(BOOTC,.86));g.surf=0;M.foot=fin(slim(g,.93))}
   /* ---- upper arm: a loose linen sleeve rolled above the elbow ---- */
   g=new Geo();loftLD(g,[[.06,.012,.014,0,0],[.048,.036,.04,0,0],[.018,.053,.058,0,0],[-.04,.057,.062,0,0],[-.13,.053,.057,0,0],[-.163,.052,.056,0,0],[-.17,.058,.062,0,0,2],[-.204,.058,.062,0,0,2],[-.211,.043,.046,0,0,1],[-.26,.038,.041,0,0,1],[-.31,.034,.036,0,0,1]],lo?9:16,[LINEN,SKIN,LINEN],{sub:lo?2:3,mat:[CL,SK,CL],paint:v=>{const w=fold(v,5,26);if(v.zone===0){radial(v,.006*w+.003*Math.sin(v.y*60+v.a*3));v.shade=.82+.22*w}else if(v.zone===2){radial(v,.003*w);v.shade=(.95+.15*w)*(.85+.15*Math.sin(v.y*320))}}});M.uarm=fin(slim(g,.88));
   /* ---- forearm and hand: a laced bracer, a palm, a thumb and four fingers ---- */
   g=new Geo();loftLD(g,[[.03,.03,.032,0,0],[-.03,.04,.043,0,0],[-.085,.038,.041,0,0],[-.092,.043,.046,0,0,1],[-.16,.038,.039,0,0,1],[-.228,.031,.031,0,0,1],[-.235,.026,.025,0,0],[-.262,.025,.021,0,0],[-.268,.02,.024,0,0],[-.3,.015,.038,0,-.002],[-.335,.014,.037,-.001,-.005],[-.352,.011,.034,-.003,-.008],[-.36,.005,.028,-.004,-.009]],lo?9:16,[SKIN,VESTC],{sub:lo?2:3,mat:[SK,LE],paint:v=>{if(v.zone===1){const lace=Math.cos(v.a)<-.55;v.shade=(.8+.3*fold(v,5,24))*(v.y>-.1||v.y<-.22?.6:1)*(lace&&Math.sin(v.y*260)>.2?.5:1)}}});
   {const t=new Geo();loftLD(t,[[0,.012,.012,0,0],[-.03,.011,.011,0,-.004],[-.055,.008,.008,0,-.008],[-.062,.003,.003,0,-.009]],8,[SKIN],{sub:2,mat:[SK]});g.add(t,T(-.004,-.292,-.034,0,.55,0));
-    if(lo){const f=new Geo();loftLD(f,[[0,.011,.033,0,0],[-.04,.01,.031,-.006,0],[-.072,.006,.022,-.018,0],[-.08,.003,.012,-.021,0]],7,[SKIN],{sub:2,mat:[SK]});g.add(f,T(-.003,-.352,-.008))}
-    else[[-.026,.068,.0078],[-.009,.08,.0084],[.008,.076,.0082],[.024,.06,.0072]].forEach(([z,len,r],k)=>{const f=new Geo();loftLD(f,[[0,r,r,0,0],[-len*.4,r*.96,r*.96,-.004,0],[-len*.72,r*.88,r*.88,-.012,0],[-len*.95,r*.7,r*.7,-.021,0],[-len,r*.3,r*.3,-.023,0]],7,[SKIN],{sub:2,mat:[SK]});g.add(f,T(-.003,-.352,z-.008+k*.001))})}M.farm=fin(slim(g,.88));
+    if(lo){const f=new Geo();loftLD(f,[[0,.011,.033,0,0],[-.03,.01,.031,-.008,0],[-.052,.008,.026,-.026,0],[-.062,.004,.016,-.042,0]],7,[SKIN],{sub:2,mat:[SK]});g.add(f,T(-.003,-.352,-.008))}
+    else[[-.026,.068,.0078],[-.009,.08,.0084],[.008,.076,.0082],[.024,.06,.0072]].forEach(([z,len,r],k)=>{const f=new Geo();loftLD(f,[[0,r,r,0,0],[-len*.36,r*.96,r*.96,-.008,0],[-len*.62,r*.9,r*.9,-.024-k*.002,0],[-len*.78,r*.78,r*.78,-.042-k*.003,0],[-len*.81,r*.35,r*.35,-.05-k*.003,0]],7,[SKIN],{sub:2,mat:[SK]});g.add(f,T(-.003,-.352,z-.008+k*.001))})}M.farm=fin(slim(g,.88));
   }
   /* ---- head: the sculpted face, with hair swept back over it in locks ---- */
   g=mkHead(fem,!noBeard,lo);
-  M.head=fin(g);return M}
+  M.head=fin(g);if(M.farm)M.farmL=mirrorX(M.farm);return M}
+/* a left hand is a right hand seen in a mirror */
+function mirrorX(a){const g=new Geo();g.add(a);for(let i=0;i<g.P.length;i+=3){g.P[i]*=-1;g.N[i]*=-1}for(let i=0;i<g.I.length;i+=3){const t=g.I[i];g.I[i]=g.I[i+1];g.I[i+1]=t}return g}
 /* the same figure for the far distance: a few hundred triangles, the right colours in the right places */
 function mkHumanFar(fem){const M={},flip=T(0,0,0,Math.PI).slice(),fin=g=>{g.xf(flip);return g},k=fem?.9:1,CL=SF.cloth,LE=SF.leather,SK=SF.skin,HC=fem?C(0x3d2617):HAIRC;let g;
   g=new Geo();loftLD(g,[[-.1,.13*k,.085],[.12,.14*k,.095],[.37,.172*k,.12],[.5,.165*k,.092],[.555,.08,.068,0,.012],[.572,.058,.06,0,.012,1],[.69,.054,.056,0,.006,1]],8,[VESTC,SKIN,LINEN,SCARF],{sub:1,mat:[LE,SK,CL,CL],paint:v=>{if(v.zone===0){if(v.y>.5)v.zone=3;else if(Math.sin(v.a)<-.5&&Math.abs(v.x)<.06&&v.y>.15)v.zone=2}}});M.torso=fin(g);
   g=new Geo();loftLD(g,[[.07,.15,.1],[-.07,.172,.124],[-.075,.152,.106,0,0,1],[-.12,.137,.098,0,0,1],[-.18,.03,.03,0,0,1]],8,[LINEN,TROU],{sub:1,mat:[CL,CL]});M.pelvis=fin(g);
   g=new Geo();loftLD(g,[[.04,.03,.03],[0,.082*k,.088*k],[-.25,.072*k,.078*k],[-.46,.048,.05]],6,[TROU],{sub:1,mat:[CL]});M.thigh=fin(g);
-  g=new Geo();loftLD(g,[[.035,.044,.046],[0,.056,.06],[-.14,.052,.058],[-.15,.058,.063,0,.008,1],[-.43,.044,.05,0,.004,1]],6,[TROU,BOOTC],{sub:1,mat:[CL,LE]});
-  {const f=new Geo();loftLD(f,[[-.085,.03,.033,0,.037],[.02,.05,.05,0,.054],[.16,.054,.032,0,.036],[.235,.02,.014,0,.02]],6,[BOOTC],{sub:1,mat:[LE]});g.add(f,T(0,-.452,.004,0,-Math.PI/2,0))}M.shin=fin(g);
+  g=new Geo();loftLD(g,[[.035,.044,.046],[0,.056,.06],[-.14,.052,.058],[-.15,.058,.063,0,.008,1],[-.41,.043,.049,0,.004,1]],6,[TROU,BOOTC],{sub:1,mat:[CL,LE]});
+  {const f=new Geo();loftLD(f,[[-.085,.03,.033,0,.037],[.02,.05,.05,0,.054],[.16,.054,.032,0,.036],[.235,.02,.014,0,.02]],6,[BOOTC],{sub:1,mat:[LE]});M.shin=fin(g);g=new Geo();g.add(f,T(0,-.082,.004,0,-Math.PI/2,0));M.foot=fin(g)}
   g=new Geo();loftLD(g,[[.06,.012,.014],[.018,.053*k,.058*k],[-.17,.052*k,.056*k],[-.2,.044*k,.046*k,0,0,1],[-.31,.034*k,.036*k,0,0,1]],6,[LINEN,SKIN],{sub:1,mat:[CL,SK]});M.uarm=fin(g);
   g=new Geo();loftLD(g,[[.03,.03*k,.032*k],[-.09,.04*k,.043*k,0,0,1],[-.23,.031*k,.031*k,0,0,1],[-.262,.025,.021],[-.3,.015,.036],[-.37,.008,.028,-.003,-.009]],6,[SKIN,VESTC],{sub:1,mat:[SK,LE]});M.farm=fin(g);
   g=new Geo();loftLD(g,[[.012,.034,.04],[.045,.06,.07],[.1,.073,.09],[.16,.077,.099],[.215,.064,.082],[.248,.03,.04]],8,[SKIN,HC],{sub:2,mat:[SK,SF.hair],paint:v=>{if(v.y>.19||(Math.sin(v.a)>-.25&&v.y>.085)||(!fem&&Math.sin(v.a)<0&&v.y<.07)){v.zone=1;v.x*=1.06;v.z*=1.06}}});
-  if(fem)loftLD(g,[[.2,.07,.04,0,.075],[.05,.09,.045,0,.09],[-.16,.07,.03,0,.075]],6,[HC],{sub:1,mat:[SF.hair]});M.head=fin(g);return M}
+  if(fem)loftLD(g,[[.2,.07,.04,0,.075],[.05,.09,.045,0,.09],[-.16,.07,.03,0,.075]],6,[HC],{sub:1,mat:[SF.hair]});M.head=fin(g);if(M.farm)M.farmL=mirrorX(M.farm);return M}
 /* ---- the city: one block and one house, drawn many times at different sizes. Windows are painted on by the shader from where the wall stands in the world. ---- */
 function flatFace(g,pts,n,col,m){const q=pts.map(p=>{const i=g.v(p[0],p[1],p[2],col,0,0,0,m);g.N[i*3]=n[0];g.N[i*3+1]=n[1];g.N[i*3+2]=n[2];return i});g.tri(q[0],q[1],q[2]);if(q.length>3)g.tri(q[0],q[2],q[3])}
 function mkBlock(){const g=new Geo(),w=[1,1,1],F=SF.facade,a=-.5,b=.5;
@@ -2334,15 +2336,15 @@ function mkSwim(fem,lo,cols){const M={},flip=T(0,0,0,Math.PI).slice(),fin=g=>{g.
     const P=[],n=lo?20:48;for(let k=0;k<n;k++)P.push(onBody(SS,-.234,k/n*TAU,.001,2.3));strap(g,P,.012,.003,cmul(SU,.78),CL,true)}
   M.thigh=fin(slim(g,.95));
   /* shin and bare foot */
-  const SH=[[.035,.044,.046,0,0],[0,.054,.058,0,-.004],[-.07,.056,.062,0,.008],[-.118,.056,.06,0,.008],[-.2,.047,.05,0,.007],[-.3,.04,.044,0,.006],[-.39,.034,.038,0,.004],[-.432,.036,.04,0,.004]];
+  const SH=[[.035,.044,.046,0,0],[0,.054,.058,0,-.004],[-.07,.056,.062,0,.008],[-.118,.056,.06,0,.008],[-.2,.047,.05,0,.007],[-.3,.04,.044,0,.006],[-.365,.035,.039,0,.004],[-.392,.032,.036,0,.004],[-.41,.017,.02,0,.004]];
   g=new Geo();loftLD(g,SH,lo?8:14,[SKIN],{sub:lo?2:3,mat:[SK]});
-  {const f=new Geo();loftLD(f,[[-.07,.028,.03,0,.03],[-.04,.04,.038,0,.038],[.04,.045,.04,0,.04],[.11,.05,.03,0,.03],[.17,.046,.022,0,.024],[.2,.03,.014,0,.016]],lo?8:14,[SKIN],{sub:2,e:2.6,mat:[SK]});g.add(f,T(0,-.44,.004,0,-Math.PI/2,0))}M.shin=fin(slim(g,.93));
+  {const f=new Geo();loftLD(f,[[-.07,.028,.03,0,.03],[-.04,.04,.038,0,.038],[.04,.045,.04,0,.04],[.11,.05,.03,0,.03],[.17,.046,.022,0,.024],[.2,.03,.014,0,.016]],lo?8:14,[SKIN],{sub:2,e:2.6,mat:[SK]});M.shin=fin(slim(g,.93));g=new Geo();g.add(f,T(0,-.078,.004,0,-Math.PI/2,0));g.surf=SK;g.lump(0,.002,0,.037,.042,.042,lo?1:2,0,1,5,SKIN);g.surf=0;M.foot=fin(slim(g,.93))}
   /* arms: bare */
   g=new Geo();loftLD(g,[[.06,.012,.014,0,0],[.048,.034,.038,0,0],[.018,.05,.055,0,0],[-.04,.054,.058,0,0],[-.13,.049,.052,0,0],[-.2,.043,.046,0,0],[-.26,.038,.041,0,0],[-.31,.034,.036,0,0]],lo?8:14,[SKIN],{sub:lo?2:3,mat:[SK]});M.uarm=fin(slim(g,.88));
   g=new Geo();loftLD(g,[[.03,.03,.032,0,0],[-.03,.038,.041,0,0],[-.1,.036,.038,0,0],[-.17,.031,.032,0,0],[-.23,.027,.026,0,0],[-.262,.025,.021,0,0],[-.268,.02,.024,0,0],[-.3,.015,.038,0,-.002],[-.335,.014,.037,-.001,-.005],[-.352,.011,.034,-.003,-.008],[-.36,.005,.028,-.004,-.009]],lo?8:14,[SKIN],{sub:lo?2:3,mat:[SK]});
   {const t=new Geo();loftLD(t,[[0,.012,.012,0,0],[-.03,.011,.011,0,-.004],[-.055,.008,.008,0,-.008],[-.062,.003,.003,0,-.009]],6,[SKIN],{sub:2,mat:[SK]});g.add(t,T(-.004,-.292,-.034,0,.55,0));
-    const f=new Geo();loftLD(f,[[0,.011,.033,0,0],[-.04,.01,.031,-.006,0],[-.072,.006,.022,-.018,0],[-.08,.003,.012,-.021,0]],6,[SKIN],{sub:2,mat:[SK]});g.add(f,T(-.003,-.352,-.008))}M.farm=fin(slim(g,.88));
-  return M}
+    const f=new Geo();loftLD(f,[[0,.011,.033,0,0],[-.03,.01,.031,-.008,0],[-.052,.008,.026,-.026,0],[-.062,.004,.016,-.042,0]],6,[SKIN],{sub:2,mat:[SK]});g.add(f,T(-.003,-.352,-.008))}M.farm=fin(slim(g,.88));
+  M.farmL=mirrorX(M.farm);return M}
 let SWIMM=null;
 function swimInit(){SWIMM={f:[],m:[]};for(const[fem,list,key]of[[1,SWIM_SUITS,'f'],[0,SWIM_SHORTS,'m']])for(const col of list){const hi=mkSwim(fem,false,col),lo=mkSwim(fem,true,col),H={},L={};for(const k in hi){H[k]=reg(hi[k],{wind:0});L[k]=reg(lo[k],{wind:0})}SWIMM[key].push({hi:H,lo:L,col:LIN(HX(col[0]))})}}
 
@@ -2760,16 +2762,16 @@ function playerTick(dt){const I=INPUT,fr=aimFriction()*(1-.45*AIM.k);AIM.k+=((ai
       /* down in a hole: scramble up the wall instead of a plain jump */
       if(DIG.n&&digOff(P.x,P.z)<-.6){let rim=-1e9;for(let k=0;k<8;k++)rim=Math.max(rim,groundH(P.x+Math.cos(k*.785)*1.3,P.z+Math.sin(k*.785)*1.3));const up=rim-P.y;if(up>.75){P.vy=Math.min(8.8,Math.sqrt(30*(up+.45)));if(!Q.climbOut){Q.climbOut=1;say('You scramble up the side of the hole.')}}}
       P.ground=false;P.stam-=4;try{sfx.step(1)}catch(e){}}}
-  let nx=P.x+P.vx*dt,nz=P.z+P.vz*dt;const g0=groundH(P.x,P.z),g1=groundH(nx,nz),hd=Math.hypot(nx-P.x,nz-P.z);
+  const ox=P.x,oz=P.z;let nx=P.x+P.vx*dt,nz=P.z+P.vz*dt;const g0=groundH(P.x,P.z),g1=groundH(nx,nz),hd=Math.hypot(nx-P.x,nz-P.z);
   if(P.ground&&g1-g0>hd*1.45&&standH(P.x,P.z,P.y)<=g0+.05){nx=P.x;nz=P.z}
   const n=groundN(P.x,P.z,.8);if(P.ground&&n[1]<.6){P.vx+=n[0]*10*dt;P.vz+=n[2]*10*dt}
   [nx,nz]=collide(nx,nz,.34,true);nx=clamp(nx,-HALF+70,HALF-70);nz=clamp(nz,-HALF+70,HALF-70);P.x=nx;P.z=nz;intCollide(.3);
   const g=standH(P.x,P.z,P.y);if(!P.swim){P.y+=P.vy*dt;if(P.y<=g||(P.ground&&P.vy<=0&&P.y-g<.35)){if(P.vy<-9.5)hurtPlayer((-P.vy-9.5)*7,'You fell');P.y=g;P.vy=0;P.ground=true}else P.ground=false}else P.y+=P.vy*dt;
-  P.speed=Math.hypot(P.vx,P.vz);P.run=run;
+  P.speed=Math.hypot(P.vx,P.vz);P.run=run;/* legs follow the ground really covered: nobody sprints on the spot against a wall */P.mvs=dt>0?Math.min(P.speed,Math.hypot(P.x-ox,P.z-oz)/dt):0;
   const aiming=P.fp||P.draw>0||P.swing>=0||SHV.t>=0||P.tool===3||AIM.k>.3||P.glide,ty=aiming||P.speed<.4?(aiming?P.cy:P.yaw):Math.atan2(P.vx,P.vz);let dy=ty-P.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));P.yaw+=dy*Math.min(1,(aiming?18:9)*dt);
-  P.ph+=(P.slide>0?0:P.speed)*dt*(P.swim?2.2:run?1.55:1.95);
+  {const back=P.gs&&P.gs.b<0?-1:1;P.ph+=P.slide>0?0:P.swim?P.speed*dt*2.2:P.mvs*dt*strideW(P.mvs,P)*back}
   /* footsteps: prints in soft ground, puffs of sand, rings in the shallows */
-  if(P.ground&&!P.swim&&P.speed>.5&&!(P.slide>0)){P.stepD+=P.speed*dt;if(P.stepD>(run?1.15:.72)){P.stepD=0;P.stepS=-P.stepS;const fx=P.x-Math.cos(P.yaw)*.1*P.stepS,fz=P.z+Math.sin(P.yaw)*.1*P.stepS,h=groundH(fx,fz),wd=wLevel(fx,fz,h)-h;
+  if(P.ground&&!P.swim&&P.speed>.5&&!(P.slide>0)){/* a step is heard, and a print left, exactly when and where a foot comes down */const hf=Math.floor(P.ph/Math.PI);if(hf!==P.stepH){P.stepH=hf;P.stepS=hf%2?1:-1;const fw=.27*Math.min(1,P.speed),vx=P.vx/P.speed,vz=P.vz/P.speed,fx=P.x-Math.cos(P.yaw)*.06*P.stepS+vx*fw,fz=P.z+Math.sin(P.yaw)*.06*P.stepS+vz*fw,h=groundH(fx,fz),wd=wLevel(fx,fz,h)-h;
       if(wd<-.12){footPush(fx,fz,P.yaw,bioAt(fx,fz,0)<.4?1:.35);if(bioAt(fx,fz,0)<.35&&h>.5)for(let k=0;k<(run?4:2);k++)spawn({x:fx,y:h+.05,z:fz,vx:-P.vx*.15+(Math.random()-.5)*.8,vy:.5+Math.random()*.7,vz:-P.vz*.15+(Math.random()-.5)*.8,size:.08,grow:.35,life:.7+Math.random()*.4,r:.86,g:.78,b:.62,a:run?.4:.22,grav:2,drag:2,lit:1})}
       else{ringPush(fx,fz,1.3);if(wd>.15)for(let k=0;k<3;k++)spawn({x:fx,y:h+wd+.1,z:fz,vx:(Math.random()-.5)*1.5,vy:1.5+Math.random(),vz:(Math.random()-.5)*1.5,size:.05,grow:.1,life:.5,r:1,g:1,b:1,a:.6,grav:9,lit:1})}
       if(!P.crouch)try{sfx.step(wd>-.12?2:bioAt(fx,fz,0)>.4?1:0)}catch(e){}}}
@@ -3152,17 +3154,21 @@ function playerDraw(){for(const k in HUMAN){HUMAN[k].clear();HUMAN_F[k].clear()}
       if(SHV.t>=.36&&SHV.t<.7&&SHV.load>0)MESH.clodV[SHV.sandy].push(TP(m,0,1.16,.05,0,0,0,.75+Math.min(.5,SHV.load*9)));
       MESH.armV.push(TP(cam,-.25+q[0]*.6,-.5+q[1]*.8,.22+q[2]*.6,0,-1.05,-.15,1.15))}
     return}
-  P.runK=(P.runK||0)+((P.run&&P.speed>3.4?1:0)-(P.runK||0))*.16;const rk=P.runK,mv=clamp(P.speed/lerp(2.6,5.6,rk),0,1),gt=gait(P.ph,P.ground&&!P.swim?mv:0,rk),s=Math.sin(P.ph),dead=P.dead?Math.min(1,P.dead*1.4):0;
+  const gq=gaitState(P,P.ground&&!P.swim&&!P.glide&&!P.dead&&!(P.slide>0)?(P.mvs===undefined?P.speed:P.mvs):0,P.speed>.5?Math.atan2(Math.sin(Math.atan2(P.vx,P.vz)-P.yaw),Math.cos(Math.atan2(P.vx,P.vz)-P.yaw)):0,true),gt=gait(P.ph,P,gq,FEM),s=Math.sin(P.ph),dead=P.dead?Math.min(1,P.dead*1.4):0;
+  P.airK=(P.airK||0)+((P.ground||P.swim||P.glide?0:1)-(P.airK||0))*.25;const aK=P.airK;
   const root=T(P.x,P.y,P.z,P.yaw,0,0);let body;
   const cK=(P.crK||0)*(P.tool===5&&SHV.t>=0?0:1),sK=P.slK||0;
-  if(dead)body=TP(root,0,dead*.05,dead*.85,0,-dead*1.45,0);else if(P.glide)body=TP(root,0,0,0,0,.5,P.groll||0);else if(P.swim)body=TP(root,0,.2,-.5,0,1.18,0);else body=TP(root,0,-gt.drop*(1-cK*.6)-cK*.44*(1-sK)-sK*.61,sK*.25,0,gt.pl*(1-sK)+cK*.1*(1-sK)-sK*.72,0);
+  if(dead)body=TP(root,0,dead*.05,dead*.85,0,-dead*1.45,0);else if(P.glide)body=TP(root,0,0,0,0,.5,P.groll||0);else if(P.swim)body=TP(root,0,.2,-.5,0,1.18,0);else body=TP(root,gt.px*(1-cK),-gt.drop*(1-cK*.6)-cK*.44*(1-sK)-sK*.61,sK*.25+gt.bz*(1-cK),0,gt.pl*(1-sK)+cK*.1*(1-sK)-sK*.72,gt.roll*(1-sK));
   const shv=P.tool===5&&!still3()?shovelBody():null;
-  const still=dead||P.glide||P.swim,hip=TP(body,0,.88,0,still?0:-gt.twist*.5,0,0),spine=TP(body,0,.9,0,still?0:gt.twist,(still||bowUp?0:gt.sl)+(shv?shv.lean:0)+cK*.32*(1-sK)+sK*.25,0);
-  HM.pelvis.push(hip,CL[0],CL[1],CL[2],0);HM.torso.push(spine,CS[0],CS[1],CS[2],ck);HM.head.push(TP(spine,0,.6,0,-gt.twist*.8,P.swim?-.45:-pit*.55-(still?0:gt.lean*.75)-cK*.38*(1-sK)+sK*.3,0,1.06),ck,ck,ck,0);
-  for(const sd of[1,-1]){const sg=sd*s;let t,k;if(P.glide){t=.3+.06*sd*Math.sin(G.t*1.7);k=.3}else if(P.swim){t=sg*.4;k=.25}else if(!P.ground){t=sd>0?-.75:.35;k=sd>0?1.2:.75}else{t=sd>0?gt.tl:gt.tr;k=sd>0?gt.kl:gt.kr}
+  const still=dead||P.glide||P.swim,hip=TP(body,0,.88,0,still?0:gt.hy+gt.ly*.5,0,still?0:gt.hr),spine=TP(body,0,.9,0,still?0:bowUp?gt.sy*.3:gt.sy+gt.ly*.12,(still?0:bowUp?gt.sl*.4:gt.sl)+(shv?shv.lean:0)+cK*.32*(1-sK)+sK*.25,still?0:gt.sr),breath=still?0:Math.sin(G.t*1.5)*.012*(1-gt.A);
+  HM.pelvis.push(hip,CL[0],CL[1],CL[2],0);HM.torso.push(spine,CS[0],CS[1],CS[2],ck);HM.head.push(TP(spine,0,.6,0,still?0:-gt.sy*.85-gt.ly*.12,P.swim?-.45:-pit*.55-(still?0:(gt.pl+gt.sl)*.85)-cK*.38*(1-sK)+sK*.3,0,1.06),ck,ck,ck,0);
+  for(const sd of[1,-1]){const sg=sd*s;let t,k;if(P.glide){t=.3+.06*sd*Math.sin(G.t*1.7);k=.3}else if(P.swim){t=sg*.4;k=.25}else{t=lerp(sd>0?gt.tl:gt.tr,sd>0?-.75:.35,aK);k=lerp(sd>0?gt.kl:gt.kr,sd>0?1.2:.75,aK)}
     if(!still){t=lerp(lerp(t,t*.55-1.22,cK),sd>0?-1.0:-.62,sK);k=lerp(lerp(k,k*.35+2.1,cK),sd>0?.16:1.25,sK)}
-    const th=TP(hip,sd*.09,-.02,0,0,t,0);HM.thigh.push(th,CL[0],CL[1],CL[2],0);HM.shin.push(TP(th,0,-.42,0,0,k,0),ck,ck,ck,0)}
-  let la=[gt.al,gt.el,.07+.05*rk],ra=[gt.ar,gt.er,-.07-.05*rk];if(!P.ground&&!P.swim&&!P.glide){la=[-.9,-1.2,.25];ra=[.5,-1.1,-.25]}
+    const ro=still?0:(sd>0?gt.rl:gt.rr)*(1-cK),th=still?TP(hip,sd*.09,-.02,0,0,t,0):TP(body,sd*.09*Math.cos(gt.hy),.86+sd*.09*Math.sin(gt.hr),-sd*.09*Math.sin(gt.hy),gt.ly,t,ro),sh=TP(th,0,-.42,0,0,k,0);HM.thigh.push(th,CL[0],CL[1],CL[2],0);HM.shin.push(sh,ck,ck,ck,0);
+    /* the ankle: the foot stays flat to the ground it stands on, points in the water and in the air */
+    const lv=clamp(-(gt.pl*(1-sK)+cK*.1*(1-sK)-sK*.72)-t-k,-.55,.8),an=P.swim?.8+.2*sg:still?.5:lerp(lerp(lerp(sd>0?gt.fl:gt.fr,lv,cK),lv,sK),.45,aK*(1-sK));HM.foot.push(TP(sh,0,-.37,0,still?0:sd*.1,an,-ro),ck,ck,ck,0)}
+  let la=gt.la.map((q,i)=>lerp(q,[-.9,-1.2,.25,0][i],aK)),ra=gt.ra.map((q,i)=>lerp(q,[.5,-1.1,-.25,0][i],aK));la[0]+=breath;ra[0]+=breath;
+  /* whatever the hand is carrying steadies that arm */if(P.tool===0){la[0]=lerp(la[0]*.35,-.1,gt.A*gt.r);la[1]=lerp(la[1],-.75,gt.A*gt.r)}else if(P.tool===1)ra[0]*=.65;
   if(P.glide){la=[-3.05,-.12,.3];ra=[-3.05,-.12,-.3]}
   else if(P.swim){la=[-2.6+Math.sin(P.ph)*.9,-.3,.3];ra=[-2.6-Math.sin(P.ph)*.9,-.3,-.3]}
   else if(bowUp){la=[-1.5-pit,-.06,.18];
@@ -3171,7 +3177,7 @@ function playerDraw(){for(const k in HUMAN){HUMAN[k].clear();HUMAN_F[k].clear()}
   else if(shv){shv.M=shovelMat(spine,shv.G,shv.L,shv.roll);ra=armIK(-SW,shv.G,[-.9,-.45,-.1]);la=armIK(SW,shv.L,[.9,-.45,-.1]);SHV.dbg={top:shv.G,low:shv.L,er:ra.E,el:la.E,SW}}
   else if(P.tool===1&&sw>=0){const e=sw<.42?sw/.42:1,u=sw<.42?lerp(-.6,-2.8,e*e):lerp(-2.8,-.35,Math.min(1,(sw-.42)*3.2));ra=[u-pit*.4,-.55,-.15]}
   const ul=TP(TP(spine,SW,.47,0,0,la[0],la[2]),0,0,0,la[3]||0),fl=TP(ul,0,-.29,0,0,la[1],0),ur=TP(TP(spine,-SW,.47,0,0,ra[0],ra[2]),0,0,0,ra[3]||0),fr=TP(ur,0,-.29,0,0,ra[1],0);
-  HM.uarm.push(ul,CS[0],CS[1],CS[2],ck);HM.uarm.push(ur,CS[0],CS[1],CS[2],ck);HM.farm.push(fl,ck,ck,ck,0);HM.farm.push(fr,ck,ck,ck,0);
+  HM.uarm.push(ul,CS[0],CS[1],CS[2],ck);HM.uarm.push(ur,CS[0],CS[1],CS[2],ck);HM.farmL.push(fl,ck,ck,ck,0);HM.farm.push(fr,ck,ck,ck,0);
   /* quiver on the back, with as many shafts showing as you carry (up to five) */
   {const q=TP(spine,-.07,.12,-.13,0,.25,.35);MESH.quiver.push(q);for(let i=0;i<Math.min(5,P.arrows-(P.tool===0&&nk>=.55?1:0));i++)MESH.arrow.push(TP(q,(i-2)*.015,.33,(i%2)*.02,0,-1.57,0))}
   if(bowUp){const h=xfP(fl,0,-.34,0),b=T(h[0],h[1],h[2],P.cy,-pit,.12);bowParts(MESH.bow,MESH.str,MESH.arrow,b,P.draw,nk>=.55);if(nk<.55&&nk>.2){const hr=xfP(fr,0,-.36,0);MESH.arrow.push(T(hr[0],hr[1],hr[2],P.cy,-1.2,0))}}
@@ -3405,6 +3411,60 @@ function endingTick(dt){G.endT+=dt;const t=G.endT,pl=PLANE;pl.roll*=.97;pl.pit+=
   /* the camera stays behind and lets her go */
   if(t<.1){G.ecx=CAM.x;G.ecy=CAM.y;G.ecz=CAM.z}CAM.x=G.ecx;CAM.z=G.ecz;CAM.y=G.ecy+t*1.5;const dx=pl.x-CAM.x,dy=pl.y+2-CAM.y,dz=pl.z-CAM.z;CAM.yaw=Math.atan2(dx,dz);CAM.pitch=Math.atan2(dy,Math.hypot(dx,dz));CAM.fov=Math.max(.35,.9-t*.05);
   try{sfx.engineSet(Math.max(0,1-t/12),60)}catch(e){}if(t>12&&!G.endShown){G.endShown=true;try{showEnd()}catch(e){}}}
+
+/* ================= how people walk and run =================
+   The feet come first. Each foot lands, stays exactly where it landed while the body travels over it, peels off from heel to toe and is
+   carried forward again; hips, knees and ankles are then solved to fit. So nothing skates, whatever the speed or the slope.
+   One cycle u (0..1) starts as the left heel lands; the right leg is half a cycle behind. Angles: + is backwards for a leg, + is toes-down for a foot. */
+const LEG_A=.42,LEG_B=.37,LEG_M=.788,ANK=.078;
+/* metres covered by one full cycle (two steps). People lengthen the stride far more than they quicken it. */
+function strideLen(v){const r=smooth(1.9,2.7,v);return lerp(Math.min(.5+.9*v,.93+.3*v),.85+.44*v,r)}
+const gaitVar=o=>o.gv||(o.gv=(()=>{const h=k=>{const s=Math.sin(((o.id||0)+1)*(12.9898+k*7.31))*43758.5453;return s-Math.floor(s)},me=o===P;return{st:me?1:.95+.1*h(1),arm:me?1:.75+.5*h(2),tw:me?1:.8+.4*h(3),ln:me?0:(h(4)-.5)*.05,toe:me?.1:.04+.14*h(5)}})());
+/* how far the cycle moves on for every metre walked */
+const strideW=(v,o)=>{const s=(o.scale||1)*gaitVar(o).st;return TAU/(strideLen(v/s)*s)};
+const _gh=(a,b,ta,tb,t)=>{const t2=t*t,t3=t2*t;return a*(2*t3-3*t2+1)+ta*(t3-2*t2+t)+b*(3*t2-2*t3)+tb*(t3-t2)};
+/* the foot on the ground, s from 0 (landing) to 1 (leaving): it rolls over the heel, lies flat, then over the ball */
+function footDown(s,r,zf,S,k,o){const a=1-smooth(0,lerp(.17,.14,r),s),q=clamp((s-lerp(.44,.36,r))/lerp(.56,.64,r),0,1),p=(-lerp(.34,.09,r)*a+lerp(1.02,1.12,r)*Math.pow(q,1.8))*k,ref=zf-S*s,pz=p<0?-.06:.145,c=Math.cos(p),n=Math.sin(p);
+  o[0]=ref+pz+ANK*n-pz*c;o[1]=ANK*c+pz*n;o[2]=p;return o}
+const _gK=[0,1,2,3,4,5].map(()=>[0,0,0,0]),_ga=[0,0,0],_gb=[0,0,0];
+function footPath(u,v,r,D,zf,S,k,out){u-=Math.floor(u);if(u<D)return footDown(u/D,r,zf,S,k,out);
+  const w=(u-D)/(1-D),e=clamp((v-2.5)/4.5,0,1),z=S/.8,ds=.02,Z=(1-D)/D/ds;let n=1;
+  const key=(w,az,ay,ap,bz,by,bp)=>{const q=_gK[n++];q[0]=w;q[1]=lerp(az*z,bz,r);q[2]=lerp(ANK+(ay-ANK)*Math.min(1,.4+.6*k),by,r);q[3]=lerp(ap*k,bp,r)};
+  footDown(1,r,zf,S,k,_ga);const A=_gK[0];A[0]=0;A[1]=_ga[0];A[2]=_ga[1];A[3]=_ga[2];footDown(1-ds,r,zf,S,k,_gb);const m0=[(_ga[0]-_gb[0])*Z,(_ga[1]-_gb[1])*Z,(_ga[2]-_gb[2])*Z];
+  key(.24,-.24,.225,.86,-.45-.07*e,.31+.24*e,1.5+.35*e);key(.5,.0,.158,.24,-.11+.05*e,.345+.19*e,1.12+.16*e);key(.78,.285,.138,-.2,.27+.1*e,.235+.1*e,.22);
+  footDown(0,r,zf,S,k,_ga);const B=_gK[n++];B[0]=1;B[1]=_ga[0];B[2]=_ga[1];B[3]=_ga[2];footDown(ds,r,zf,S,k,_gb);const m1=[(_gb[0]-_ga[0])*Z,(_gb[1]-_ga[1])*Z*.5,(_gb[2]-_ga[2])*Z*.3];
+  let i=0;while(i<n-2&&w>_gK[i+1][0])i++;const p=_gK[i],q=_gK[i+1],h=q[0]-p[0],t=(w-p[0])/h;
+  for(let c=1;c<4;c++){const ta=i?(q[c]-_gK[i-1][c])/(q[0]-_gK[i-1][0]):m0[c-1],tb=i<n-2?(_gK[i+2][c]-p[c])/(_gK[i+2][0]-p[0]):m1[c-1];out[c-1]=_gh(p[c],q[c],ta*h,tb*h,t)}return out}
+const GAIT={tl:0,tr:0,kl:0,kr:0,fl:0,fr:0,rl:0,rr:0,ly:0,px:0,drop:0,bz:0,pl:0,sl:0,hy:0,hr:0,sy:0,sr:0,roll:0,la:[0,0,0,0],ra:[0,0,0,0],A:0,r:0};
+/* what the body remembers between frames: how hard it is moving, which way relative to where it faces, how fast it turns, the slope underfoot */
+function gaitState(o,v,dir,detail){const q=o.gs||(o.gs={t:G.t,v:0,A:0,d:0,yaw:o.yaw,w:0,ac:0,sf:0,ss:0,b:1}),dt=clamp(G.t-q.t,0,.1),first=G.t-q.t>.6;q.t=G.t;if(dt<=0&&!first)return q;
+  const e=k=>first?1:1-Math.exp(-k*dt),v0=q.v;q.v+=(v-q.v)*e(9);q.A+=((v>.12?1:0)-q.A)*e(v>.12?9:6);if(!first&&dt>0)q.ac+=((q.v-v0)/dt-q.ac)*e(6);else q.ac=0;
+  const dy=Math.atan2(Math.sin(o.yaw-q.yaw),Math.cos(o.yaw-q.yaw));q.yaw=o.yaw;q.w+=((first||dt<=0?0:clamp(dy/dt,-5,5))-q.w)*e(7);
+  q.b=Math.abs(dir)>1.75?-1:1;const d=q.b<0?dir-Math.sign(dir)*Math.PI:dir;q.d+=(clamp(d,-1.6,1.6)-q.d)*e(9);
+  if(detail){const s=Math.sin(o.yaw),c=Math.cos(o.yaw),H=groundH(o.x,o.z),on=Math.abs(o.y-H)<.12,R=.34;const a=on?clamp((groundH(o.x+s*R,o.z+c*R)-groundH(o.x-s*R,o.z-c*R))/(2*R),-.75,.75):0,b=on?clamp((groundH(o.x+c*.2,o.z-s*.2)-groundH(o.x-c*.2,o.z+s*.2))/.4,-.6,.6):0;q.sf+=(a-q.sf)*e(12);q.ss+=(b-q.ss)*e(12)}else q.sf=q.ss=0;return q}
+/* one leg: from the hip at height h, out to the ankle */
+function legTo(hz,h,z,y,out){const dz=z-hz,dy=h-y,d=clamp(Math.hypot(dz,dy),.24,LEG_M),c=clamp((d*d-LEG_A*LEG_A-LEG_B*LEG_B)/(2*LEG_A*LEG_B),-1,1),k=Math.acos(c);out[0]=Math.atan2(-dz,dy)-Math.asin(clamp(LEG_B*Math.sin(k)/d,-1,1));out[1]=k;return out}
+const _gL=[0,0,0],_gR=[0,0,0],_gq=[0,0];
+function gait(ph,o,q,fem){const g=GAIT,V=gaitVar(o),sc=(o.scale||1)*V.st,v=q.v/sc,A=q.A,r=smooth(1.9,2.7,v),L=strideLen(v),e=clamp((v-2.5)/4.5,0,1),u=ph/TAU,C=Math.cos,cs=C(TAU*u);
+  const S0=lerp(.8,.82,r),D=Math.min(lerp(.62,.43,r),S0/L),S=D*L,zf=S*lerp(.41,.38,r),k=Math.min(1,S/.68);g.A=A;g.r=r;
+  footPath(u,v,r,D,zf,S,k,_gL);footPath(u+.5,v,r,D,zf,S,k,_gR);
+  /* pelvis: it shifts over the foot that carries the weight, dips on the free side and swings forward with the leading leg */
+  const mid=C(TAU*(u-D/2)),sway=lerp(.024,.012,r)*(fem?1.15:1),tip=lerp(.055,.06,r)*(fem?1.3:1),yw=lerp(.09,.13+.05*e,r)*k;
+  g.px=A*sway*mid;g.hr=A*tip*mid;g.hy=-A*yw*cs;g.sy=A*V.tw*(lerp(.08,.2+.1*e,r)*k)*cs+q.w*.035;g.sr=-g.hr*1.05;
+  const acc=clamp(q.ac*.018,-.11,.11);const bk=q.b<0?.15:1;g.pl=A*bk*(lerp(.015,.035+.008*v,r)+V.ln*.4)+acc*.5+q.sf*.07*A;g.sl=A*bk*(lerp(.03+.012*C(2*TAU*(u-.1)),.04+.011*v+.025*C(2*TAU*(u-D)),r)+V.ln*.6)+acc*.5+Math.max(0,q.sf)*.2*A;
+  g.roll=-clamp(q.v*q.w*.07,-.2,.2);g.ly=q.d*A;
+  /* height: a walker rides highest over the standing leg, a runner lowest; both are held to what the legs can reach */
+  const want=lerp(.866,lerp(.858,.838-.012*e-.034*C(2*TAU*(u-D/2)),r),A),cd=C(g.ly),sd=Math.sin(g.ly),w=lerp(.085,lerp(.068,.04,r)*(fem?.85:1),A);
+  let h=want;const F=[_gL,_gR],P0=[];
+  for(let i=0;i<2;i++){const f=F[i],s=i?-1:1,uu=u+(i?.5:0),fu=uu-Math.floor(uu);f[0]*=A;f[1]=lerp(ANK,f[1],A);f[2]*=A;const gy=q.sf*(f[0]*cd)+q.ss*(f[0]*sd+s*w);f[1]+=gy;const fl=fu<D?1:0;f[2]-=Math.atan(q.sf*cd+q.ss*sd)*lerp(1,fl?1:.5,A);
+    const sw=fu<D?0:(fu-D)/(1-D),free=A*.35*smooth(0,.14,sw)*(1-smooth(.84,1,sw)),hz=-s*.09*Math.sin(g.hy),hx=s*.09+g.px-s*w,dh=s*.09*Math.sin(g.hr),dz=f[0]-hz,m=f[1]-dh+Math.sqrt(Math.max(.05,LEG_M*LEG_M-dz*dz-hx*hx))+free;P0.push([hz,hx,dh]);
+    /* a soft minimum, so the hips never jerk */const x=h-m,sm=.012;h=h-.5*(x+Math.sqrt(x*x+sm*sm))+.0006}
+  for(let i=0;i<2;i++){const f=F[i],p=P0[i],hh=h+p[2],ro=Math.atan2(p[1],Math.max(.3,hh-f[1]))*(1);legTo(p[0],hh,f[0],f[1]+(hh-f[1])*(1-Math.cos(ro)),_gq);const t=_gq[0]-g.pl,kn=_gq[1],an=clamp(f[2]-_gq[0]-kn,-.6,.95);if(i){g.tr=t;g.kr=kn;g.fr=an;g.rr=-ro}else{g.tl=t;g.kl=kn;g.fl=an;g.rl=-ro}}
+  g.drop=.86*C(g.pl)-h;g.bz=-.86*Math.sin(g.pl)*.75;
+  /* arms: they hang and swing from the shoulder in a walk, and drive from a bent elbow in a run, always against the legs and a little late */
+  const am=V.arm*A*lerp(Math.min(.36,.08+.18*v),.5+.34*e,r);
+  for(let i=0;i<2;i++){const s=i?-1:1,c=s*C(TAU*(u-.035)),c2=s*C(TAU*(u-.085)),a=i?g.ra:g.la;a[0]=.03+A*lerp(-.06,.16,r)+am*c-g.sl*.3;a[1]=-.2-A*lerp(.08+.16*V.arm*(.5-.5*c2)*Math.min(1,v),1.28+.1*e-.32*c2,r);a[2]=s*(.07+A*lerp(0,.05+.03*c,r));a[3]=-s*(.06+A*lerp(.1,.42-.12*c,r))}
+  return g}
 
 /* ================= SETTLERS =================
    People you call to a campfire by touching it. Underneath the figures runs a small life simulation, kept apart from the drawing:
@@ -3642,7 +3702,7 @@ function npcTick(dt){if(!NPCS.length)return;
       const nx=n.x+vx*dt,nz=n.z+vz*dt,inb=navBlocked(c,n.x,n.z);if(inb||!navBlocked(c,nx,nz)){n.x=nx;n.z=nz;n.stuck=0}else if(!navBlocked(c,nx,n.z)){n.x=nx;n.stuck=0}else if(!navBlocked(c,n.x,nz)){n.z=nz;n.stuck=0}else{n.stuck+=dt;if(n.stuck>.8&&!n.repathed){const st=n.stuck;if(!npcGo(n,n.gx,n.gz)){npcGiveUp(n,'path blocked');continue}n.stuck=st;n.repathed=1}}
       /* a watchdog: anyone who has not got anywhere in six seconds gives the errand up */
       n.wT+=dt;if(n.wT>6){if(Math.hypot(n.x-n.wx,n.z-n.wz)<.6||n.stuck>3){if(n.state==='leave'){npcRemove(n);continue}npcGiveUp(n,'could not get there');continue}n.wT=0;n.wx=n.x;n.wz=n.z;n.repathed=0}
-      n.sp=Math.hypot(vx,vz);n.ph+=n.sp*dt*(run?1.6:2.05)/n.scale;n.anim=run?'run':'walk';
+      n.sp=Math.hypot(vx,vz);n.ph+=n.sp*dt*strideW(n.sp,n);n.anim=run?'run':'walk';
       if(d<(last?.22:.45)){n.pi++;if(n.pi>=n.path.length){/* arrived */n.path=null;
           if(n.state==='flee'){n.state='hide';n.t=0;n.reason='hiding until it is safe'}
           else if(n.state==='leave'){npcRemove(n);continue}
@@ -3728,7 +3788,7 @@ function pedsInit(){PEDS.length=0;const N=QUAL>1?2300:1600;for(let k=0;k<N;k++){
 function pedPanic(n,dt){if(n.react>0){n.react-=dt;n.anim='startle';n.sp=0;n.look=[n.fx,n.fz];n.lookT=1;return}n.panic-=dt;n.idle=0;n.via=null;
   const away=Math.atan2(n.x-n.fx,n.z-n.fz);let best=null;for(const o of[0,.5,-.5,1,-1,1.6,-1.6]){const a=away+o+(Math.sin(G.t*.7+n.id)*.25),nx=n.x+Math.sin(a)*.8,nz=n.z+Math.cos(a)*.8;if(!cityHit(nx,nz,n.y+1,.3)){best=a;break}}
   if(best===null){n.sp=0;n.anim='crouch';return}const dy=Math.atan2(Math.sin(best-n.yaw),Math.cos(best-n.yaw));n.yaw+=clamp(dy,-6*dt,6*dt);const sp=n.panic>4?3.6+(n.id%5)*.25:1.4;n.sp+=(sp-n.sp)*Math.min(1,4*dt);
-  n.x+=Math.sin(n.yaw)*n.sp*dt;n.z+=Math.cos(n.yaw)*n.sp*dt;n.ph+=n.sp*dt*2.05/n.scale;n.anim=n.sp>2?'run':'walk';n.animT+=dt;
+  n.x+=Math.sin(n.yaw)*n.sp*dt;n.z+=Math.cos(n.yaw)*n.sp*dt;n.ph+=n.sp*dt*strideW(n.sp,n);n.anim=n.sp>2?'run':'walk';n.animT+=dt;
   if(Math.random()<dt*.25&&!n.say){n.say=['Run!','Get away from here!','Somebody call for help!','Run, run!'][Math.floor(Math.random()*4)];n.sayT=2.5;n.speaking=true}
   if(n.panic<=0){n.panic=0;pedNext&&pedNext(n)}}
 function pedsTick(dt){const foc=PLANE.on?PLANE:P;PFOC.x=foc.x;PFOC.z=foc.z;
@@ -3751,7 +3811,7 @@ function pedsTick(dt){const foc=PLANE.on?PLANE:P;PFOC.x=foc.x;PFOC.z=foc.z;
     const ahead=pd<1.3&&(px*Math.sin(n.yaw)+pz*Math.cos(n.yaw))>.2,want=Math.atan2(dx,dz),dy=Math.atan2(Math.sin(want-n.yaw),Math.cos(want-n.yaw));n.yaw+=clamp(dy,-4*dtk,4*dtk);
     let sp=ahead||n.sayT>2||TALK_N===n?0:n.speed*(WX.k>.4?1.6:1)*(Math.abs(dy)>1?.4:1);n.sp+=(sp-n.sp)*Math.min(1,6*dtk);
     const nx=n.x+Math.sin(n.yaw)*n.sp*dtk,nz=n.z+Math.cos(n.yaw)*n.sp*dtk;if(far||!cityHit(nx,nz,n.y+1,.3)){n.x=nx;n.z=nz}else{n.x+=dx/d*n.sp*dtk;n.z+=dz/d*n.sp*dtk}
-    n.ph+=n.sp*dtk*2.05/n.scale;n.anim=n.sp>.15?'walk':'stand';n.animT+=dtk}
+    n.ph+=n.sp*dtk*strideW(n.sp,n);n.anim=n.sp>.15?'walk':'stand';n.animT+=dtk}
   pedCouples();canTick(dt)}
 /* ---------- the city's animals: dogs out with their owners or on their own, cats on doorsteps, flocks of pigeons on the pavements ---------- */
 const CAN=[],DOG_COAT=[[.36,.2,.09],[.06,.05,.05],[.68,.45,.2],[.86,.84,.79],[.3,.29,.28],[.52,.3,.14],[.19,.12,.07]],CAT_COAT=[[.05,.05,.05],[.72,.36,.11],[.34,.34,.36],[.86,.84,.8],[.3,.21,.13]];
@@ -3799,16 +3859,6 @@ function canDraw(){for(const M of[DOG,CAT,PIGEON])for(const k in M)M[k].clear();
     if(a.kind==='dog')poseQuad(a,DOG,DOGDIM);else if(a.kind==='cat')poseQuad(a,CAT,CATDIM);
     else{const fly=a.state==='fly',peck=!fly&&!a.sp?Math.max(0,Math.sin(a.ph*2))*.5:0,r=T(a.x,a.y+(fly?0:.075),a.z,a.yaw,peck,0),f=fly?Math.sin(a.ph)*.9:1.35;PIGEON.body.push(r);for(const sd of[1,-1])PIGEON.wing.push(fly?TP(r,sd*.03,.06,.02,0,0,f,sd,1,1):TP(r,sd*.035,.08,.035,sd*1.5,0,-.12,sd,1,1))}}}
 /* ---------- drawing: the same sculpted body as the player, posed for whatever they are doing ---------- */
-const GAIT={tl:0,kl:0,tr:0,kr:0,al:0,ar:0,el:0,er:0,lean:0,drop:0,twist:0};
-/* one stride, as people really move. Walking is upright and easy. Running leans hard into it and rides low: the leading knee drives up,
-   the trailing heel kicks high behind, the elbows stay bent and pump against the legs, and the shoulders turn against the hips. */
-function gait(ph,A,run){const s=Math.sin(ph),fw=lerp(.5,1.12,run)*A,bk=lerp(.42,.62,run)*A,kS=lerp(.06,.3,run)*A,kW=lerp(.95,1.7,run)*A,G_=GAIT,sw=lerp(.6,.85,run)*A,bend=(.22+.3*A)*(1-run),
-    flex=p=>{const d=Math.atan2(Math.sin(p-3.6),Math.cos(p-3.6)),c=Math.cos(d/1.15);return Math.abs(d)<1.8&&c>0?Math.pow(c,1.2):0};
-  G_.tl=s>0?s*bk:s*fw;G_.tr=-s>0?-s*bk:-s*fw;G_.kl=kS+kW*flex(ph);G_.kr=kS+kW*flex(ph+Math.PI);
-  G_.al=-s*sw+.22*run*A;G_.ar=s*sw+.22*run*A;G_.el=-bend-run*A*(1.45+.4*s);G_.er=-bend-run*A*(1.45-.4*s);
-  G_.lean=lerp(.04+.08*A,.42,run*A);G_.pl=G_.lean*.4;G_.sl=G_.lean*.6;G_.twist=s*lerp(.06,.18,run)*A;
-  /* the body rides at whatever height keeps the lower foot on the ground, so the bounce comes from the legs themselves */
-  const L=G_.pl,rl=.42*Math.cos(L+G_.tl)+.446*Math.cos(L+G_.tl+G_.kl),rr=.42*Math.cos(L+G_.tr)+.446*Math.cos(L+G_.tr+G_.kr);G_.drop=clamp(.86*Math.cos(L)-Math.max(rl,rr)-.006,-.03,.3);return G_}
 function npcDraw(){for(const k in HUMAN_LO){HUMAN_LO[k].clear();HUMAN_FLO[k].clear();HUMAN_X[k].clear();HUMAN_FX[k].clear()}for(const M of[CROWD_M,CROWD_F])for(const k in M)M[k].clear();canDraw();HUMAN_NB.clear();if(!NPCS.length&&!PEDS.on&&!COMPS.length)return;const t=G.t;
   /* a pile of timber and stone marks where something is going up */
   for(const c of CAMPS)if(c.site){const j=c.site.job,y=groundH(j.x,j.z);if((j.x-CAM.x)**2+(j.z-CAM.z)**2<120*120){dynMesh(MESH.drift).push(T(j.x+.3,y+.02,j.z-.2,1.1,0,0,.75));dynMesh(MESH.drift).push(T(j.x-.25,y+.02,j.z+.25,2.3,0,0,.6));dynMesh(MESH.stone).push(T(j.x+.1,y,j.z+.5,.4,0,0,1.6));dynMesh(MESH.stone).push(T(j.x-.5,y,j.z-.3,1.9,0,0,1.3))}}
@@ -3817,10 +3867,10 @@ function npcDraw(){for(const k in HUMAN_LO){HUMAN_LO[k].clear();HUMAN_FLO[k].cle
   if(PEDS.on)for(const n of PEDS){if(n.hid)continue;n.d2=(n.x-CAM.x)**2+(n.z-CAM.z)**2;if(n.d2<300*300&&sphereVis(n.x,n.y+1,n.z,1.6))vis.push(n)}vis.sort((p,q)=>p.d2-q.d2);
   for(let vi=0;vi<vis.length;vi++){const n=vis[vi],d2=n.d2;
     /* further than fifty-five metres: the light crowd figure, a body, a head and two swinging legs */
-    if(n.ped&&d2>34*34){const CR=n.fem?CROWD_F:CROWD_M,k=n.tone,S=n.shirt,L=n.legs,mv=n.anim==='walk'||n.anim==='run'?clamp(n.sp/1.25,0,1):0,sw=Math.sin(n.ph)*.45*mv,root=n.dead?TP(T(n.x,n.y+.15,n.z,n.yaw,0,0,n.scale),0,0,0,0,-1.5*Math.min(1,n.deadT/.65),0):T(n.x,n.y+Math.abs(Math.cos(n.ph))*.03*mv,n.z,n.yaw,0,0,n.scale);
+    if(n.ped&&d2>34*34){const CR=n.fem?CROWD_F:CROWD_M,k=n.tone,S=n.shirt,L=n.legs,mv=n.anim==='walk'||n.anim==='run'?clamp(n.sp/1.25,0,1):0,sw=-Math.cos(n.ph)*lerp(.38,.6,clamp(n.sp-2,0,1))*mv,root=n.dead?TP(T(n.x,n.y+.15,n.z,n.yaw,0,0,n.scale),0,0,0,0,-1.5*Math.min(1,n.deadT/.65),0):T(n.x,n.y-Math.abs(Math.cos(n.ph))*.035*mv,n.z,n.yaw,0,0,n.scale);
       CR.body.push(root,S[0]*k,S[1]*k,S[2]*k);CR.head.push(root,k,k,k);CR.leg.push(TP(root,.09,.88,0,0,sw,0),L[0],L[1],L[2]);CR.leg.push(TP(root,-.09,.88,0,0,-sw,0),L[0],L[1],L[2]);continue}const R=ROLE[n.role],sc=n.scale,a=n.anim,near=vi<(vis.length>20?1:2)&&d2<36&&QUAL>0,mid=vi<(vis.length>30?6:12)&&d2<28*28,HM=n.fem?(near?HUMAN_F:mid?HUMAN_FLO:HUMAN_FX):near?HUMAN:mid?HUMAN_LO:HUMAN_X,HEAD=!mid||n.fem||n.beard?HM.head:HUMAN_NB,SW=n.fem?.166:.184;
-    let lean=.03,sl=0,drop=0,twist=0,splay=0,tl=0,tr=0,kl=.04,kr=.04,la=[.03,-.2,.07],ra=[.03,-.2,-.07],hp=0,lie=false,roll=0,yoff=0,hold=null;
-    if(a==='walk'||a==='run'){const g=gait(n.ph,clamp(n.sp/(a==='run'?3.2:1.25),0,1),a==='run'?1:0);lean=g.pl;sl=g.sl;drop=g.drop;twist=g.twist;tl=g.tl;tr=g.tr;kl=g.kl;kr=g.kr;la=[g.al,g.el,.08];ra=[g.ar,g.er,-.08]}
+    let lean=.03,sl=0,drop=0,twist=0,splay=0,tl=0,tr=0,kl=.04,kr=.04,la=[.03,-.2,.07],ra=[.03,-.2,-.07],hp=0,lie=false,roll=0,yoff=0,hold=null,gt=null;
+    if(a==='walk'||a==='run'||a==='stand'||a==='talk'||a==='watch'){const mv=a==='walk'||a==='run',g=gt=gait(n.ph,n,gaitState(n,mv?n.sp:0,0,mid&&!n.ped),n.fem);lean=g.pl;sl=g.sl;drop=g.drop;twist=g.sy;tl=g.tl;tr=g.tr;kl=g.kl;kr=g.kr;roll=g.roll;la=g.la.slice();ra=g.ra.slice()}
     else if(a==='sit'||a==='eat'&&n.cur&&n.cur.obj.type==='fire'){/* cross-legged by the fire, hands on knees, now and then to the mouth */drop=.71;lean=-.05;sl=.22;tl=-1.42;tr=-1.5;kl=2.5;kr=2.35;splay=.62;const e=n.cur&&n.cur.act==='eat'?Math.max(0,Math.sin(n.animT*1.3)):0;la=[-.75,-.55,.3];ra=[-.75-e*.7,-.55-e*1.3,-.3];hp=.05}
     else if(a==='bench'){drop=.44;tl=tr=-1.5;kl=kr=1.5;la=[-.35,-.5,.15];ra=[-.35,-.5,-.15];lean=.05}
     else if(a==='eat'){const e=Math.max(0,Math.sin(n.animT*1.4));la=[-.5,-.9,.1];ra=[-.6-e*.8,-.9-e*1.2,-.2];lean=.08}
@@ -3829,30 +3879,30 @@ function npcDraw(){for(const k in HUMAN_LO){HUMAN_LO[k].clear();HUMAN_FLO[k].cle
     else if(a==='hoe'){const u=Math.sin(n.animT*2.2);lean=.45+.12*u;la=[-1+.3*u,-.5,.2];ra=[-1.1+.3*u,-.4,-.2];tl=-.3;tr=.15;kl=.35;kr=.2}
     else if(a==='fish'){la=[-1.15+Math.sin(n.animT*.7)*.05,-.35,.2];ra=[-1.05,-.5,-.25];lean=.06;hold='rod'}
     else if(a==='drink'){const e=Math.max(0,Math.sin(n.animT*1.1));ra=[-.7-e*1.1,-1-e*1.1,-.2];hp=-e*.3}
-    else if(a==='crouch'){drop=.4;lean=.42;tl=-1.15;tr=-.55;kl=1.9;kr=1.75;splay=.2;la=[-.6,-1,.2];ra=[-.6,-1,-.2];hp=.25}
+    else if(a==='crouch'){/* both feet under the hips, the back heel lifted */drop=.4;lean=.42;splay=.2;{const hy=.86*Math.cos(lean)-drop,hz=.86*Math.sin(lean),q=[0,0];legTo(hz,hy,hz+.1,.09,q);tl=q[0]-lean;kl=q[1];legTo(hz,hy,hz-.2,.15,q);tr=q[0]-lean;kr=q[1]}la=[-.6,-1,.2];ra=[-.6,-1,-.2];hp=.25}
     else if(a==='dead'){lie=n.deadT>.65}
     else if(a==='handsup'){la=[-2.75,-.25,.45];ra=[-2.75,-.25,-.45];lean=-.05}
     else if(a==='startle'){la=[-1.5,-1.4,.5];ra=[-1.5,-1.4,-.5];lean=-.12;drop=.06;kl=kr=.3}
-    else if(a==='watch'){la=[.05,-.25,.08];ra=[-.3,-1.3,-.3];twist=Math.sin(t*.5+n.id)*.3}
+    else if(a==='watch'){la=[.05,-.25,.08];ra=[-.3,-1.3,-.3];twist+=Math.sin(t*.5+n.id)*.3}
     else if(a==='play'){const u=Math.abs(Math.sin(n.animT*3));yoff=u*.25;la=[-2.2*u,-.3,.5];ra=[-2.2*u,-.3,-.5];kl=kr=.3*(1-u)}
-    else if(a==='talk'){lean=.02}
+    else if(a==='talk'){lean+=.02}
     else if(a==='aim'){const dr=n.bowDraw||0;la=[-1.52,-.05,.12];ra=[-1.45,-.35-1.6*dr,-.35+.15*dr];twist=-.35;lean=.04;hold='bow'}
     else if(a==='swim'){const u=n.animT*1.25;lean=1.3;hp=-.45;la=[-1.55+Math.sin(u)*1.5,-.25,.3];ra=[-1.55-Math.sin(u)*1.5,-.25,-.3];tl=.22*Math.sin(u*3.2);tr=-tl;kl=kr=.12}
     else if(a==='hug'){la=[-1.25,-1.35,.55];ra=[-1.25,-1.35,-.55];lean=.1;hp=.12}
-    if(n.cp&&(a==='walk'||a==='stand'))la=[-.12,-.25,.32];else if(n.cpLead&&(a==='walk'||a==='stand'))ra=[-.12,-.25,-.32];
-    if(n.speaking){const e=Math.sin(n.animT*3.1);ra=[ra[0]-.5-.2*e,ra[1]-.8-.3*e,ra[2]];hp-=.04*Math.sin(n.animT*2)}else if(a==='stand'){const b=Math.sin(t*1.1+n.id*1.7)*.02;lean+=b;la[0]+=b;ra[0]-=b}
+    if(n.cp&&(a==='walk'||a==='stand'))la=[-.12,-.25,.32,0];else if(n.cpLead&&(a==='walk'||a==='stand'))ra=[-.12,-.25,-.32,0];
+    if(n.speaking){const e=Math.sin(n.animT*3.1);ra=[ra[0]-.5-.2*e,ra[1]-.8-.3*e,ra[2],0];hp-=.04*Math.sin(n.animT*2)}else if(a==='stand'){const b=Math.sin(t*1.1+n.id*1.7)*.02;lean+=b;la[0]+=b;ra[0]-=b}
     /* the head turns to whoever is close or whatever was heard; the body does not */
     let want=0;if(n.look&&!lie){want=clamp(Math.atan2(Math.sin(Math.atan2(n.look[0]-n.x,n.look[1]-n.z)-n.yaw),Math.cos(Math.atan2(n.look[0]-n.x,n.look[1]-n.z)-n.yaw)),-1.15,1.15)}n.lookYaw+=(want-n.lookYaw)*.12;
     const root=T(n.x,n.y+yoff*sc,n.z,n.yaw+(a==='dead'?(n.fallYaw||0)+Math.PI:0),0,0,sc);let body;
     if(a==='dead'){const e=smooth(0,1,Math.min(1,n.deadT/.65));body=TP(root,0,.05*e,.85*e*e,0,-1.47*e*e,.12*e);if(!lie){la=[-1.2*e,-.4,.4];ra=[-1.4*e,-.3,-.4]}}
-    else if(lie)body=TP(root,0,.05,.85,0,-1.47,0);else body=TP(root,0,-drop,0,0,lean,roll);
-    const hip=TP(body,0,.88,0,-twist*.5,0,0),spine=TP(body,0,.9,0,twist,sl,0),k=n.tone,S=n.shirt||R.shirt,L=n.legs;
+    else if(lie)body=TP(root,0,.05,.85,0,-1.47,0);else body=TP(root,gt?gt.px:0,-drop,gt?gt.bz:0,0,lean,roll);
+    const hip=TP(body,0,.88,0,gt?gt.hy:-twist*.5,0,gt?gt.hr:0),spine=TP(body,0,.9,0,twist,sl,gt?gt.sr:0),k=n.tone,S=n.shirt||R.shirt,L=n.legs;
     const SWP=n.swimwear&&SWIMM&&HM!==HUMAN_X&&HM!==HUMAN_FX?SWIMM[n.fem?'f':'m'][n.swimwear.k%3][near?'hi':'lo']:null,BP=SWP||HM;
     if(SWP){BP.pelvis.push(hip,k,k,k);BP.torso.push(spine,k,k,k)}else if(n.swimwear){const sc2=SWIMM[n.fem?'f':'m'][n.swimwear.k%3].col;HM.pelvis.push(hip,sc2[0],sc2[1],sc2[2]);HM.torso.push(spine,n.fem?sc2[0]:k*.8,n.fem?sc2[1]:k*.55,n.fem?sc2[2]:k*.4,k)}else{HM.pelvis.push(hip,L[0],L[1],L[2]);HM.torso.push(spine,S[0]*k,S[1]*k,S[2]*k,k)}HEAD.push(TP(spine,0,.6,0,n.lookYaw-twist*.8,hp+(lie?.1:0)-sl*.8-lean*.5,0,1.06),k,k,k,k+((n.id||vi)%9)*.011);
-    const th1=TP(hip,.09,-.02,0,splay,lie?.05:tl,0),th2=TP(hip,-.09,-.02,0,-splay,lie?-.05:tr,0);const LT=SWP?[k,k,k]:L;BP.thigh.push(th1,LT[0],LT[1],LT[2]);BP.thigh.push(th2,LT[0],LT[1],LT[2]);BP.shin.push(TP(th1,0,-.42,0,0,lie?.1:kl,0),k,k,k);BP.shin.push(TP(th2,0,-.42,0,0,lie?.2:kr,0),k,k,k);
+    const toe=gt?gaitVar(n).toe:0,c1=Math.cos(gt?gt.hy:0)*.09,z1=Math.sin(gt?gt.hy:0)*.09,y1=Math.sin(gt?gt.hr:0)*.09,th1=gt?TP(body,c1,.86+y1,-z1,0,tl,gt.rl):TP(hip,.09,-.02,0,splay,lie?.05:tl,0),th2=gt?TP(body,-c1,.86-y1,z1,0,tr,gt.rr):TP(hip,-.09,-.02,0,-splay,lie?-.05:tr,0);const LT=SWP?[k,k,k]:L;BP.thigh.push(th1,LT[0],LT[1],LT[2]);BP.thigh.push(th2,LT[0],LT[1],LT[2]);const sh1=TP(th1,0,-.42,0,0,lie?.1:kl,0),sh2=TP(th2,0,-.42,0,0,lie?.2:kr,0),ft=(l,q)=>a==='swim'?.85:lie||a==='dead'?.35:clamp(-lean-l-q,-.55,.8);BP.shin.push(sh1,k,k,k);BP.shin.push(sh2,k,k,k);BP.foot.push(TP(sh1,0,-.37,0,toe,gt?gt.fl:ft(tl,kl),gt?-gt.rl:0),k,k,k);BP.foot.push(TP(sh2,0,-.37,0,-toe,gt?gt.fr:ft(tr,kr),gt?-gt.rr:0),k,k,k);
     if(lie){la=[.1,-.3,.15];ra=[.1,-.9,-.2]}
-    const ul=TP(spine,SW,.47,0,0,la[0],la[2]),fl=TP(ul,0,-.29,0,0,la[1],0),ur=TP(spine,-SW,.47,0,0,ra[0],ra[2]),fr=TP(ur,0,-.29,0,0,ra[1],0);
-    const UT=SWP?[k,k,k]:[S[0]*k,S[1]*k,S[2]*k];BP.uarm.push(ul,UT[0],UT[1],UT[2],k);BP.uarm.push(ur,UT[0],UT[1],UT[2],k);BP.farm.push(fl,k,k,k);BP.farm.push(fr,k,k,k);
+    const ul=la[3]?TP(TP(spine,SW,.47,0,0,la[0],la[2]),0,0,0,la[3]):TP(spine,SW,.47,0,0,la[0],la[2]),fl=TP(ul,0,-.29,0,0,la[1],0),ur=ra[3]?TP(TP(spine,-SW,.47,0,0,ra[0],ra[2]),0,0,0,ra[3]):TP(spine,-SW,.47,0,0,ra[0],ra[2]),fr=TP(ur,0,-.29,0,0,ra[1],0);
+    const UT=SWP?[k,k,k]:[S[0]*k,S[1]*k,S[2]*k];BP.uarm.push(ul,UT[0],UT[1],UT[2],k);BP.uarm.push(ur,UT[0],UT[1],UT[2],k);BP.farmL.push(fl,k,k,k);BP.farm.push(fr,k,k,k);
     if(hold==='axe')MESH.axe.push(TP(fr,0,-.34,0,0,1.5,0));else if(hold==='rod')MESH.str.push(segM(fl,0,-.36,0,0,-.2,2.6));
     if(hold==='bow'){const bm=TP(fl,0,-.3,0,0,1.57,0),nz=-.2-(n.bowDraw||0)*.45;MESH.bow.push(bm);MESH.str.push(segM(bm,0,.72,0,0,0,nz));MESH.str.push(segM(bm,0,-.72,0,0,0,nz));if((n.bowDraw||0)>.05)MESH.arrow.push(TP(bm,0,0,nz+.4))}
     else if(n.role==='hunter'&&!lie&&!n.swimwear)MESH.bow.push(TP(spine,.03,.3,-.15,0,0,-.55))}}
@@ -4208,7 +4258,7 @@ function wildTick(dt){WILD.t-=dt;if(WILD.t>0)return;WILD.t=2.5;if(PLANE.air||inC
 function freeMove(n,tx,tz,sp,dt){const dx=tx-n.x,dz=tz-n.z,d=Math.hypot(dx,dz);if(d<.05){n.sp=0;return d}const want=Math.atan2(dx,dz),dy=Math.atan2(Math.sin(want-n.yaw),Math.cos(want-n.yaw));n.yaw+=clamp(dy,-5*dt,5*dt);
   n.sp+=(sp*(Math.abs(dy)>1.2?.3:1)-n.sp)*Math.min(1,4*dt);let nx=n.x+Math.sin(n.yaw)*n.sp*dt,nz=n.z+Math.cos(n.yaw)*n.sp*dt;
   if(wDepth(nx,nz)>.45||(inCity(nx,nz,0)&&cityHit(nx,nz,n.y+1,.3))){const a2=n.yaw+(Math.sin(G.t+n.id)>0?1.2:-1.2);nx=n.x+Math.sin(a2)*n.sp*dt*.6;nz=n.z+Math.cos(a2)*n.sp*dt*.6;if(wDepth(nx,nz)>.45||(inCity(nx,nz,0)&&cityHit(nx,nz,n.y+1,.3))){n.sp=0;return d}}
-  n.x=nx;n.z=nz;n.y=inCity(nx,nz,0)?Math.max(groundH(nx,nz),CITY.h):groundH(nx,nz);n.ph+=n.sp*dt*2.05/(n.scale||1);n.anim=n.sp>2.6?'run':n.sp>.15?'walk':'stand';n.animT=(n.animT||0)+dt;return d}
+  n.x=nx;n.z=nz;n.y=inCity(nx,nz,0)?Math.max(groundH(nx,nz),CITY.h):groundH(nx,nz);n.ph+=n.sp*dt*strideW(n.sp,n);n.anim=n.sp>2.6?'run':n.sp>.15?'walk':'stand';n.animT=(n.animT||0)+dt;return d}
 /* ---------- the hunter ---------- */
 const HUNTABLE={deer:1,boar:1,goat:1,rabbit:1,pheasant:1};
 function startHunt(n){let best=null,bd=210;for(const a of AN){if(a.dead||!HUNTABLE[a.type])continue;const d=Math.hypot(a.x-n.x,a.z-n.z)+Math.abs(a.y-n.y)*3;if(d<bd){bd=d;best=a}}if(!best)return false;
@@ -4354,7 +4404,7 @@ function swimTick(n,dt){const S=n.swimJob;S.t+=dt;const g=groundH(n.x,n.z),wl=wD
     if(dep<.9){/* drifted into the shallows: turn back out */S.ang+=Math.PI}}
   else if(S.ph==='back'){const d=swimMove(n,S.ex,S.ez,swimming?.85:1.1,dt);if(d<1){S.ph='home';n.swimming=false}}
   else if(S.ph==='home'){n.swimming=false;const f=n.camp.fire,d=freeMove(n,f.x+1.5,f.z+1.5,1.2,dt);if(d<2.5||S.t>400){n.swimJob=null;if(!n.allDaySwim)n.swimwear=null;n.state='idle';n.t=0;n.needs.energy=Math.max(0,n.needs.energy-8);n.needs.social=Math.min(100,n.needs.social+15);return}}
-  if(n.swimming){n.anim='swim';n.y=lvl-.12;n.animT+=dt}else{n.y=Math.max(g,inCity(n.x,n.z,0)?CITY.h:g);n.anim=n.sp>.1?'walk':'stand';n.ph+=n.sp*dt*2.05/(n.scale||1)}}
+  if(n.swimming){n.anim='swim';n.y=lvl-.12;n.animT+=dt}else{n.y=Math.max(g,inCity(n.x,n.z,0)?CITY.h:g);n.anim=n.sp>.1?'walk':'stand';n.ph+=n.sp*dt*strideW(n.sp,n)}}
 function swimWant(n,dt){if(n.hunt||n.chopJob||n.follow||n.dead||n.fear>.2||n.stayT>0)return false;
   /* every settler picks a time for their daily swim, late morning to late afternoon */
   if(n.swimDay!==G.day){n.swimDay=G.day;n.swimAt=10+Math.random()*6.5;n.swamToday=0}
@@ -5090,7 +5140,7 @@ let autoSave=45;
     t0=performance.now();buildMeshes();stacksPlace();cityPlace();lt('meshes',t0);t0=performance.now();spawnAnimals();lt('animals',t0);t0=performance.now();setQual(QUAL);lt('qual',t0);lt('total',tA);$('loadB').style.width='100%';await tick()}
   catch(e){console.error(e);$('load').hidden=true;const f=$('fail');f.hidden=false;f.textContent='Azxis could not start its graphics on this device ('+(e&&e.message||e)+').';return}
   worldReady=true;G.state='title';patchUpdate(SITES.plane.x,SITES.plane.z,true);$('load').hidden=true;requestAnimationFrame(frame);
-  if(TEST){window.DBG={TK,BM,NAV,MM,MAPV,hudFrame,miniTile,mapDraw,terrainPaint,hurtPlayer,openPanel,closePanel,HUDL,hudEdit,hudApply,hudReset,crouchPress,fpSet,STICK,LOOK,OPT,reefBuild,reefAt,reefTop,SURF_LOADED:()=>SURF_LOADED,sennaDevoted,sennaSwim,CTRL,takeControl,releaseControl,mkRock,wDepth,sennaLove,reviveSettler,FALLEN,fallenKeep,REVIVE,pedsSave,pedsInit,pedsSaved:()=>PEDS_SAVED,FALLEN,fallenKeep,REVIVE,npcAsk,npcBrief,startSwim,swimSpot,SWIMM:()=>SWIMM,REL,startHunt,startChop,npcAct,npcTags,wildTick,campRomance,persona,PEDS,NPCS,offlineAsk,fondOf,setFond,surf:()=>SURF_LOADED,setQual,bench(n,q){if(q!==undefined)setQual(q);DPR=1;DYNR.k=1;applyDpr=()=>{};PROF.on=false;for(const m of DYN.values())m.clear();sceneUpdate(P.x,P.z);patchUpdate(P.x,P.z);cameraTick(.016);playerDraw();npcDraw();buildDraw();animalsDraw();sitesDraw();renderFrame();sync();PROF.on=true;PROF.t={};const t0=performance.now();for(let i=0;i<n;i++)renderFrame();sync();const ms=(performance.now()-t0)/n;PROF.on=false;
+  if(TEST){window.DBG={TK,BM,stance:v=>{const r=smooth(1.9,2.7,v);return Math.min(lerp(.62,.43,r),lerp(.8,.82,r)/strideLen(v))},feet:()=>[HUMAN.foot,HUMAN_LO.foot,HUMAN_F.foot,HUMAN_FLO.foot],playerDraw,npcDraw,NAV,MM,MAPV,hudFrame,miniTile,mapDraw,terrainPaint,hurtPlayer,openPanel,closePanel,HUDL,hudEdit,hudApply,hudReset,crouchPress,fpSet,STICK,LOOK,OPT,reefBuild,reefAt,reefTop,SURF_LOADED:()=>SURF_LOADED,sennaDevoted,sennaSwim,CTRL,takeControl,releaseControl,mkRock,wDepth,sennaLove,reviveSettler,FALLEN,fallenKeep,REVIVE,pedsSave,pedsInit,pedsSaved:()=>PEDS_SAVED,FALLEN,fallenKeep,REVIVE,npcAsk,npcBrief,startSwim,swimSpot,SWIMM:()=>SWIMM,REL,startHunt,startChop,npcAct,npcTags,wildTick,campRomance,persona,PEDS,NPCS,offlineAsk,fondOf,setFond,surf:()=>SURF_LOADED,setQual,bench(n,q){if(q!==undefined)setQual(q);DPR=1;DYNR.k=1;applyDpr=()=>{};PROF.on=false;for(const m of DYN.values())m.clear();sceneUpdate(P.x,P.z);patchUpdate(P.x,P.z);cameraTick(.016);playerDraw();npcDraw();buildDraw();animalsDraw();sitesDraw();renderFrame();sync();PROF.on=true;PROF.t={};const t0=performance.now();for(let i=0;i<n;i++)renderFrame();sync();const ms=(performance.now()-t0)/n;PROF.on=false;
     let tris=0,cast=0,inst=0;const top=[];for(const m of OBJ){if(!m.n||m.vm)continue;const t=m.n*m.count/3;tris+=t;inst+=m.n;if(m.cast)cast+=t;top.push([Math.round(t),m.n,m.count/3])}top.sort((a,b)=>b[0]-a[0]);const o={ms:Math.round(ms),tris:Math.round(tris),castTris:Math.round(cast),inst,w:VIEWPORT.w,h:VIEWPORT.h,q:QUAL,top:top.slice(0,6)};for(const k in PROF.t)o[k]=Math.round(PROF.t[k]/n);return o},step(n,dt){for(let i=0;i<n;i++){for(const m of DYN.values())m.clear();playStep(dt||1/60)}},LAKES,RIV,HYD,POST,CAN,canInit,groundN,digTick,treeCells,INT,intUse,enterBuilding,leaveBuilding,cityHit,personAt,hurtPerson,peopleNear,FARM,cropTick,cropUse,cropOf,REEF,noise,seaTick,reefBuild,fishArrow,fishUse,schoolSpawn,splash,CHOP,treeChop,axeHit,fallTick,FALL,closeMesh,trunkProf,M3,MUS,musStep,DIG,DG,SHV,shovelStart,shovelTick,shovelTarget,digBite,digDrop,digDepth,digTile,digOff,holeAt,digWhy,groundH0,digSave,digLoad,collectSave,applySave,patchUpdate,PATCH,setTool,nearestUse,useThing,CROWD_M:()=>CROWD_M,HUMAN_X:()=>HUMAN_X,FALLS,PART,fallsTick,detail,hBase,penZ,PN0,PN1,LKID,hmI,freshAt,waterLevelAt,riverAt,RIP,ripAdd,FRW,MCX,MCZ,MA,MB,HM,BN,BS,nearestUse,useThing,collectSave,applySave,hurtPlayer,npcRestore,npcAdd,RESTORE,TK,CITY,PEDS,pedsTick,cityHit,cityTop,inCity,npcBrief,npcAsk,campPlan,OPT,buildsChanged,mkStack,mkArch,mkHuman,NPCS,STORE,CAMPS,ROLE,npcSpawn,npcTick,npcDraw,npcEvent,npcSched,campOf,campRefresh,navPath,navBlocked,MOVE,moveAim,moveAct,standH,PIECE,openPanel,closePanel,ROCKS,npcSave,npcLoad,gait,ARROWS,STONES,COCOS,FALL,G,P,CAM,ENV,INV,Q,AN,TREES,SITES,VOLC,LAVA,BUILDS,INPUT,groundH,begin,erupt,make,PLANE,BUILD,PIECES,AIM,SCN,sceneUpdate,WX,ISLE,linAt,bioAt,VX,VZ,LAKEH,weatherTick,planeBoard,planeExit,planeReset,buildAim,buildPlace,setTool,MESH,HUMAN,seaLevelAt,frame1(dt){last=performance.now()-(dt||16);},lavaPaint,hBase,TK,sceneUpdate,SCN};const i=$('intro');if(i)i.remove();if(!TEST.portal){begin()}window.READY=true;if(!TEST.portal)return}
   /* after the Thinkable logo: the login portal, then the island */
   const wait=()=>{if($('intro')){setTimeout(wait,250);return}if(!TK.shown){TK.shown=true;TK.open('home',false)}};setTimeout(wait,300)})();
